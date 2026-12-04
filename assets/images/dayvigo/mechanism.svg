@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<rect width="1200" height="640" rx="28" fill="#f7f8fb"/>
+<text x="60" y="78" font-size="34" font-weight="700" fill="#17181c">기존 수면제와 데이비고, 재우는 방식이 달라요</text>
+<rect x="60" y="120" width="520" height="460" rx="20" fill="#fff" stroke="#e5e6ea" stroke-width="2"/>
+<rect x="620" y="120" width="520" height="460" rx="20" fill="#fff" stroke="#e5e6ea" stroke-width="2"/>
+<text x="320" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#17181c">기존 수면제 (졸피뎀 등)</text>
+<text x="320" y="204" text-anchor="middle" font-size="18" fill="#646873">GABA 억제 신호를 강화</text>
+<g transform="translate(320,345) scale(1.05)">
+<path d="M-90,10 C-110,-40 -70,-95 -20,-90 C0,-110 50,-105 65,-80 C110,-75 120,-20 100,10 C115,45 80,85 40,80 C20,100 -30,100 -45,80 C-90,85 -115,45 -90,10 Z" fill="#dfe2e8" stroke="#8e95a3" stroke-width="5"/>
+<path d="M-10,-88 C-20,-50 10,-30 -5,0 C-20,30 10,55 -2,85" fill="none" stroke="#8e95a3" stroke-width="4" opacity=".6"/>
+<path d="M-70,-30 C-45,-35 -40,-10 -55,10 M40,-55 C60,-40 55,-15 75,-10 M30,30 C55,25 60,50 80,45 M-75,45 C-55,40 -45,60 -30,55" fill="none" stroke="#8e95a3" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+</g>
+<g fill="#8e95a3">
+<path d="M228,248 l14,0 l0,22 l10,0 l-17,20 l-17,-20 l10,0z"/><path d="M313,236 l14,0 l0,22 l10,0 l-17,20 l-17,-20 l10,0z"/><path d="M398,248 l14,0 l0,22 l10,0 l-17,20 l-17,-20 l10,0z"/>
+</g>
+<text x="320" y="500" text-anchor="middle" font-size="24" font-weight="700" fill="#17181c">뇌 전체의 활동을 낮춰서 재워요</text>
+<text x="320" y="536" text-anchor="middle" font-size="18" fill="#646873">오래 쓰면 내성·의존성이 걱정거리</text>
+
+<text x="880" y="172" text-anchor="middle" font-size="26" font-weight="700" fill="#17181c">데이비고 (DORA 계열)</text>
+<text x="880" y="204" text-anchor="middle" font-size="18" fill="#646873">깨어 있게 하는 오렉신 신호를 차단</text>
+<!-- 오렉신 -->
+<circle cx="720" cy="300" r="20" fill="#f3a25c"/><circle cx="752" cy="352" r="16" fill="#f3a25c"/><circle cx="712" cy="392" r="18" fill="#f3a25c"/>
+<text x="732" y="440" text-anchor="middle" font-size="18" fill="#646873">오렉신</text>
+<text x="732" y="462" text-anchor="middle" font-size="15" fill="#646873">(각성 신호)</text>
+<!-- 막힌 화살표 -->
+<path d="M780,345 L838,345" stroke="#c46a22" stroke-width="6" stroke-linecap="round"/>
+<path d="M830,333 L846,345 L830,357" fill="none" stroke="#c46a22" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 수용체 -->
+<path d="M930,270 L930,420 L1060,420 L1060,270 L1030,270 L1030,375 L960,375 L960,270 Z" fill="#dfe5fb" stroke="#2f49d1" stroke-width="5" stroke-linejoin="round"/>
+<text x="995" y="450" text-anchor="middle" font-size="18" fill="#646873">오렉신 수용체</text>
+<!-- 데이비고 마개 -->
+<rect x="964" y="300" width="62" height="72" rx="12" fill="#2f49d1"/>
+<text x="995" y="344" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">데이비고</text>
+<!-- X -->
+<g stroke="#c46a22" stroke-width="7" stroke-linecap="round"><path d="M868,318 L900,350"/><path d="M900,318 L868,350"/></g>
+<text x="880" y="500" text-anchor="middle" font-size="24" font-weight="700" fill="#17181c">켜져 있는 '각성 스위치'를 꺼요</text>
+<text x="880" y="536" text-anchor="middle" font-size="18" fill="#646873">잠들기와 자는 도중 깨는 증상 모두에 작용</text>
+<text x="60" y="614" font-size="16" fill="#646873">작용 원리를 쉽게 보여주기 위해 단순화한 그림이에요.</text>
+</svg>

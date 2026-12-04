@@ -1,0 +1,48 @@
+<aside class="side">
+  <section>
+    <h2 class="side-h">카테고리</h2>
+    <ul class="cats">
+      <li><a href="{{ '/' | relative_url }}"><span>전체</span><span class="muted">{{ site.posts.size }}</span></a></li>
+      {% assign cats = site.categories | sort %}
+      {% for c in cats %}
+      <li><a href="{{ '/categories/' | relative_url }}#{{ c[0] | replace: ' ', '-' }}"><span>{{ c[0] }}</span><span class="muted">{{ c[1].size }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if site.tags.size > 0 %}
+  <section>
+    <h2 class="side-h">태그</h2>
+    <div class="tags">
+      {% assign tags = site.tags | sort %}
+      {% for t in tags limit: 30 %}
+      <a class="chip" href="{{ '/tags/' | relative_url }}#{{ t[0] | replace: ' ', '-' }}">#{{ t[0] }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2 class="side-h">최근 글</h2>
+    <ul class="recent">
+      {% for p in site.posts limit: 5 %}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><small>{{ p.date | date: "%Y. %-m. %-d." }}</small></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if site.goatcounter != "" %}
+  <section>
+    <h2 class="side-h">방문자</h2>
+    <p class="visits"><b id="gcTotal">–</b><span class="muted">전체 방문</span></p>
+    <script>
+    {
+      fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/TOTAL.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (d && d.count) document.getElementById('gcTotal').textContent = d.count; })
+        .catch(() => {});
+    }
+    </script>
+  </section>
+  {% endif %}
+</aside>

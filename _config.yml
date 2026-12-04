@@ -61,6 +61,14 @@ defaults:
       path: ""
     values:
       layout: default
+  - scope:
+      path: "google*.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "naver*.html"
+    values:
+      sitemap: false
 exclude:
   - README.md
   - 사용법.md

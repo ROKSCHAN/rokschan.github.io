@@ -1,0 +1,18 @@
+---
+layout: default
+title: 카테고리
+permalink: /categories/
+---
+<h1 class="page-h">카테고리</h1>
+{% assign cats = site.categories | sort %}
+{% if cats.size == 0 %}<p class="muted">아직 카테고리가 없어요.</p>{% endif %}
+{% for c in cats %}
+<section class="group" id="{{ c[0] | replace: ' ', '-' }}">
+  <h2>{{ c[0] }} <span class="muted">{{ c[1].size }}</span></h2>
+  <ul class="glist">
+    {% for p in c[1] %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y. %-m. %-d." }}</time></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<article class="art">
+  {% assign cat = page.categories | first %}
+  {% if cat %}<a class="cat" href="{{ '/categories/' | relative_url }}#{{ cat | replace: ' ', '-' }}">{{ cat }}</a>{% endif %}
+  <h1>{{ page.title }}</h1>
+  <div class="meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>
+    {% if page.last_modified_at %}<span>수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}</span>{% endif %}
+  </div>
+  {% if page.tags.size > 0 %}
+  <div class="tags post-tags">
+    {% for t in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ t | replace: ' ', '-' }}">#{{ t }}</a>{% endfor %}
+  </div>
+  {% endif %}
+  {% if page.cover %}<img class="cover" src="{{ page.cover | relative_url }}" alt="">{% endif %}
+  <div class="body">
+{{ content }}
+  </div>
+</article>
+
+<nav class="pn" aria-label="이전 글, 다음 글">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="nx" href="{{ page.next.url | relative_url }}"><small>다음 글</small>{{ page.next.title }}</a>{% endif %}
+</nav>
+
+<section class="cm">
+  <h2>댓글</h2>
+  {% if site.giscus.repo_id != "" %}
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ site.giscus.repo }}"
+    data-repo-id="{{ site.giscus.repo_id }}"
+    data-category="{{ site.giscus.category }}"
+    data-category-id="{{ site.giscus.category_id }}"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="ko"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
+  {% else %}
+  <p class="note">댓글 기능은 준비 중이에요.</p>
+  {% endif %}
+</section>

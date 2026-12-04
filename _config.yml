@@ -1,0 +1,68 @@
+# ─────────────────────────────────────────────
+#  블로그 기본 설정 — 이 파일만 고치면 이름·소개·연동이 바뀝니다
+# ─────────────────────────────────────────────
+
+title: 나의 블로그
+description: 생각과 기록을 차곡차곡 모아두는 곳
+author: 블로그 주인
+lang: ko_KR
+timezone: Asia/Seoul
+
+# 블로그 주소. 아이디.github.io 저장소라면 비워 둬도 GitHub가 알아서 채워요.
+# 나중에 개인 도메인을 연결하면 여기에 적어 주세요. 예: https://myblog.com
+url: ""
+baseurl: ""
+
+# 글 주소 모양: https://아이디.github.io/posts/글-제목/
+permalink: /posts/:title/
+
+# ── 검색엔진 소유 확인 코드 ─────────────────────
+# 구글 서치 콘솔 → "HTML 태그" 방식에서 content="..." 안의 값만 붙여 넣기
+google_site_verification: ""
+# 네이버 서치어드바이저 → "HTML 태그" 방식에서 content="..." 안의 값만 붙여 넣기
+naver_site_verification: ""
+
+# ── 댓글 (giscus) ──────────────────────────────
+# https://giscus.app/ko 에서 저장소를 입력하면 나오는 값들을 붙여 넣기
+giscus:
+  repo: ""          # 예: 아이디/아이디.github.io
+  repo_id: ""
+  category: "Announcements"
+  category_id: ""
+
+# ── 방문자 통계 (GoatCounter) ──────────────────
+# https://www.goatcounter.com 에서 만든 코드. 예: myblog → myblog.goatcounter.com
+goatcounter: ""
+
+# ── 광고 (구글 애드센스) ───────────────────────
+# 애드센스 승인 후 받은 ca-pub-로 시작하는 값
+adsense_client: ""
+
+# ─────────────────────────────────────────────
+#  아래는 손대지 않아도 됩니다
+# ─────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+excerpt_separator: "\n\n"
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
+  - 사용법.md
+  - .pages.yml

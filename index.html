@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<h1 class="sr-only">{{ site.title }}</h1>
+{% if site.posts.size == 0 %}
+<div class="empty"><h2>아직 글이 없어요</h2><p class="muted">첫 이야기를 기다리고 있어요.</p></div>
+{% endif %}
+{% for post in site.posts %}
+{% assign cat = post.categories | first %}
+<a class="post-row" href="{{ post.url | relative_url }}">
+  <span class="cat">{{ cat | default: "미분류" }}</span>
+  <h2>{{ post.title }}</h2>
+  <p class="ex">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}</p>
+  <div class="meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time>
+    {% for t in post.tags limit: 4 %}<span>#{{ t }}</span>{% endfor %}
+  </div>
+</a>
+{% endfor %}

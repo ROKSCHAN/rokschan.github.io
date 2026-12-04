@@ -8,9 +8,8 @@ author: 블로그 주인
 lang: ko_KR
 timezone: Asia/Seoul
 
-# 블로그 주소. 아이디.github.io 저장소라면 비워 둬도 GitHub가 알아서 채워요.
-# 나중에 개인 도메인을 연결하면 여기에 적어 주세요. 예: https://myblog.com
-url: ""
+# 블로그 주소. 나중에 개인 도메인을 연결하면 여기를 바꿔 주세요. 예: https://myblog.com
+url: "https://rokschan.github.io"
 baseurl: ""
 
 # 글 주소 모양: https://아이디.github.io/posts/글-제목/

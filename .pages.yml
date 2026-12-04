@@ -1,0 +1,57 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  - name: posts
+    label: 블로그 글
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+    fields:
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 날짜
+        type: date
+      - name: category
+        label: 카테고리
+        type: string
+      - name: tags
+        label: 태그
+        type: string
+        list: true
+      - name: description
+        label: 요약 (검색 결과에 보이는 한두 문장, 비워도 됨)
+        type: text
+      - name: cover
+        label: 대표 사진
+        type: image
+      - name: body
+        label: 본문
+        type: rich-text
+
+  - name: about
+    label: 소개 페이지
+    type: file
+    path: about.md
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: page
+      - name: title
+        label: 제목
+        type: string
+      - name: permalink
+        type: string
+        hidden: true
+        default: /about/
+      - name: body
+        label: 본문
+        type: rich-text

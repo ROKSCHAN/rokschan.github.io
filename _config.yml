@@ -24,10 +24,10 @@ naver_site_verification: ""
 # ── 댓글 (giscus) ──────────────────────────────
 # https://giscus.app/ko 에서 저장소를 입력하면 나오는 값들을 붙여 넣기
 giscus:
-  repo: ""          # 예: 아이디/아이디.github.io
-  repo_id: ""
+  repo: "ROKSCHAN/rokschan.github.io"
+  repo_id: "R_kgDOWGgPgg"
   category: "Announcements"
-  category_id: ""
+  category_id: "DIC_kwDOWGgPgs4DMopa"
 
 # ── 방문자 통계 (GoatCounter) ──────────────────
 # https://www.goatcounter.com 에서 만든 코드. 예: myblog → myblog.goatcounter.com

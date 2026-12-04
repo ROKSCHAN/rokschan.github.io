@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<rect width="1200" height="740" rx="28" fill="#f7f8fb"/>
+<text x="60" y="78" font-size="34" font-weight="700" fill="#17181c">SUNRISE 1 임상: 데이비고는 얼마나 줄였을까?</text>
+<text x="60" y="114" font-size="19" fill="#646873">55세 이상 불면증 환자 1,006명 · 치료 1개월 시점, 치료 전보다 줄어든 시간 (길수록 좋아요)</text>
+<text x="60" y="180" font-size="24" font-weight="700" fill="#17181c">① 잠들기까지 걸리는 시간</text>
+<text x="60" y="210" font-size="17" fill="#646873">수면다원검사로 측정한 수면잠복시간 감소</text>
+<line x1="300.0" y1="230" x2="300.0" y2="420" stroke="#e5e6ea" stroke-width="2"/>
+<text x="300.0" y="442" text-anchor="middle" font-size="15" fill="#646873">0분</text>
+<line x1="553.3" y1="230" x2="553.3" y2="420" stroke="#e5e6ea" stroke-width="1"/>
+<text x="553.3" y="442" text-anchor="middle" font-size="15" fill="#646873">10분</text>
+<line x1="806.7" y1="230" x2="806.7" y2="420" stroke="#e5e6ea" stroke-width="1"/>
+<text x="806.7" y="442" text-anchor="middle" font-size="15" fill="#646873">20분</text>
+<line x1="1060.0" y1="230" x2="1060.0" y2="420" stroke="#e5e6ea" stroke-width="1"/>
+<text x="1060.0" y="442" text-anchor="middle" font-size="15" fill="#646873">30분</text>
+<text x="284" y="259.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="400">위약</text>
+<path d="M300,236 h196.1 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-196.1 z" fill="#8e95a3"/>
+<text x="510.1" y="259.1" font-size="19" font-weight="700" fill="#17181c">7.9분</text>
+<text x="284" y="305.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="400">졸피뎀 서방정</text>
+<path d="M300,282 h186.0 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-186.0 z" fill="#c8782a"/>
+<text x="500.0" y="305.1" font-size="19" font-weight="700" fill="#17181c">7.5분</text>
+<text x="284" y="351.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="700">데이비고 5mg</text>
+<path d="M300,328 h490.0 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-490.0 z" fill="#6f86e8"/>
+<text x="804.0" y="351.1" font-size="19" font-weight="700" fill="#17181c">19.5분</text>
+<text x="284" y="397.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="700">데이비고 10mg</text>
+<path d="M300,374 h540.7 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-540.7 z" fill="#2f49d1"/>
+<text x="854.7" y="397.1" font-size="19" font-weight="700" fill="#17181c">21.5분</text>
+<text x="60" y="470" font-size="24" font-weight="700" fill="#17181c">② 새벽(밤 후반부)에 깨어 있는 시간</text>
+<text x="60" y="500" font-size="17" fill="#646873">밤 후반부 각성시간(WASO2H) 감소 · 위약군 수치는 보도되지 않아 제외</text>
+<line x1="300.0" y1="520" x2="300.0" y2="664" stroke="#e5e6ea" stroke-width="2"/>
+<text x="300.0" y="686" text-anchor="middle" font-size="15" fill="#646873">0분</text>
+<line x1="553.3" y1="520" x2="553.3" y2="664" stroke="#e5e6ea" stroke-width="1"/>
+<text x="553.3" y="686" text-anchor="middle" font-size="15" fill="#646873">10분</text>
+<line x1="806.7" y1="520" x2="806.7" y2="664" stroke="#e5e6ea" stroke-width="1"/>
+<text x="806.7" y="686" text-anchor="middle" font-size="15" fill="#646873">20분</text>
+<line x1="1060.0" y1="520" x2="1060.0" y2="664" stroke="#e5e6ea" stroke-width="1"/>
+<text x="1060.0" y="686" text-anchor="middle" font-size="15" fill="#646873">30분</text>
+<text x="284" y="549.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="400">졸피뎀 서방정</text>
+<path d="M300,526 h538.1 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-538.1 z" fill="#c8782a"/>
+<text x="852.1" y="549.1" font-size="19" font-weight="700" fill="#17181c">21.4분</text>
+<text x="284" y="595.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="700">데이비고 5mg</text>
+<path d="M300,572 h685.1 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-685.1 z" fill="#6f86e8"/>
+<text x="999.1" y="595.1" font-size="19" font-weight="700" fill="#17181c">27.2분</text>
+<text x="284" y="641.1" text-anchor="end" font-size="19" fill="#17181c" font-weight="700">데이비고 10mg</text>
+<path d="M300,618 h725.6 a4,4 0 0 1 4,4 v26 a4,4 0 0 1 -4,4 h-725.6 z" fill="#2f49d1"/>
+<text x="1039.6" y="641.1" font-size="19" font-weight="700" fill="#17181c">28.8분</text>
+<text x="60" y="712" font-size="16" fill="#646873">자료: 한국에자이 발표 자료를 인용한 보도(데일리팜·메디칼타임즈, 2026). 개인별 효과는 다를 수 있어요.</text>
+</svg>

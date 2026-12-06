@@ -10,9 +10,17 @@ permalink: /contact/
 ## 남기는 방법
 
 - **글에 대한 의견**: 해당 글 아래 댓글로 남겨 주세요. 다른 분들께도 도움이 돼요.
-- **그 밖의 문의**: 이 페이지 아래 댓글로 남겨 주세요. 확인하는 대로 답할게요.
+- **이메일**: <span class="mail" data-u="hello.munjilab" data-d="gmail.com">hello.munjilab [골뱅이] gmail.com</span> 으로 보내 주세요. 공개되지 않는 문의, 광고·협찬 문의는 이메일이 편해요.
+- **댓글**: 이 페이지 아래 댓글로도 남길 수 있어요. 댓글은 GitHub 계정으로 로그인하면 남길 수 있고, 누구나 볼 수 있으니 연락처 같은 개인정보는 적지 말아 주세요.
 
-댓글은 GitHub 계정으로 로그인하면 남길 수 있어요. 댓글은 공개되니 연락처 같은 개인정보는 적지 말아 주세요.
+확인하는 대로 답할게요. 퇴근 후에 확인하다 보니 답이 하루 이틀 늦을 수 있어요.
+
+<script>
+document.querySelectorAll('.mail').forEach(function (el) {
+  var a = el.dataset.u + '@' + el.dataset.d;
+  el.innerHTML = '<a href="mailto:' + a + '">' + a + '</a>';
+});
+</script>
 
 ## 광고·협찬 문의
 

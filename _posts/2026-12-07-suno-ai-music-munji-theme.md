@@ -52,13 +52,12 @@ description: "수노(Suno)로 AI 음악을 만들어 먼지랩 테마곡으로 �
 수노의 Create 화면에서 **Advanced**를 고르고, 이렇게 넣었어요.
 
 1. **가사(Lyrics)는 비워 두기**: 비워 두면 노래가 아닌 연주곡이 나와요.
-2. **스타일(Styles)** 칸에 Claude가 써 준 설명을 붙여넣기:
+2. **스타일(Styles)** 칸에 Claude가 써 준 설명을 붙여넣기 (아래 상자)
+3. **제목**은 `Munji Lab Theme`
 
 ```
 cute bouncy house, 122 BPM, playful plucky synths, marimba and toy piano lead melody, warm round bassline, punchy four-on-the-floor kick, soft claps, chubby cat vibe, kawaii, cozy, upbeat, catchy whistle-able hook, instrumental
 ```
-
-3. **제목**은 `Munji Lab Theme`
 
 한 번 만들면 곡이 2개씩 나와요. 들어 보고 마음에 드는 걸 내려받았어요. Claude가 "더 귀엽게 하고 싶으면 `super cute, chiptune`, 더 차분하게는 `lo-fi house, mellow`를 앞에 붙여 보라"고 알려 줘서 여러 버전도 만들어 봤어요.
 

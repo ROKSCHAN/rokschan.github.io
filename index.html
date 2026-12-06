@@ -48,7 +48,8 @@ layout: default
       {% if post.cover %}
       <span class="thumb"><img src="{{ post.cover | relative_url }}" alt="" loading="lazy"></span>
       {% else %}
-      <span class="thumb thumb-empty" aria-hidden="true"><span>{{ pcat | default: "먼지랩" }}</span><img src="{{ '/assets/images/brand/munji-mascot.webp' | relative_url }}" alt="" loading="lazy"></span>
+      {% cycle 'munji-mascot': 'munji-mascot', 'munji-curious' as mimg %}{% assign mimg = mimg %}
+      <span class="thumb thumb-empty{% if forloop.index0 | modulo: 2 == 1 %}{% endif %}" aria-hidden="true"><span>{{ pcat | default: "먼지랩" }}</span><img src="{{ '/assets/images/brand/' | append: mimg | append: '.webp' | relative_url }}" alt="" loading="lazy"></span>
       {% endif %}
       <span class="kicker">{{ pcat | default: "미분류" }}</span>
       <h3>{{ post.title }}</h3>

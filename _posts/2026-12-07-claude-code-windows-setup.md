@@ -1,6 +1,6 @@
 ---
 title: "클로드 코드 설치부터 작업 환경까지, 비개발자의 윈도우 PC 세팅기"
-date: 2026-12-07 21:30:00 +0900
+date: 2026-12-07 06:10:00 +0900
 category: AI 도구 사용기
 tags: [Claude Code, 클로드코드설치, 바이브코딩, 윈도우, winget, GitHub CLI]
 description: "코딩을 모르는 직장인이 새 윈도우 PC에 클로드 코드(Claude Code)와 Git, VS Code, GitHub CLI를 설치한 기록이에요. Claude가 명령어를 만들고 저는 붙여넣기만 한 과정과 익명 설정 팁을 정리했어요."

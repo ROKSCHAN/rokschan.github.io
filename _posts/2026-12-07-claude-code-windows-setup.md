@@ -42,10 +42,22 @@ winget install -e --id Anthropic.ClaudeCode
 
 공식 문서 기준으로 윈도우에서는 두 가지가 대표적이에요.
 
-| 방법 | 명령어 | 업데이트 |
-|---|---|---|
-| 공식 설치 스크립트 (권장) | `irm https://claude.ai/install.ps1 \| iex` | 알아서 자동 업데이트 |
-| winget | `winget install Anthropic.ClaudeCode` | 직접 해야 함: `winget upgrade Anthropic.ClaudeCode` |
+| 방법 | 업데이트 |
+|---|---|
+| 공식 설치 스크립트 (권장) | 알아서 자동 업데이트 |
+| winget | 직접 해야 함 |
+
+공식 설치 스크립트는 PowerShell에 이렇게 입력해요.
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+winget으로 설치했다면 업데이트는 이렇게 해요.
+
+```powershell
+winget upgrade Anthropic.ClaudeCode
+```
 
 저는 다른 프로그램과 같이 winget으로 깔았어요. 그런데 Claude Code가 "새 버전이 있다"고 알려 줘서 `winget upgrade`를 해 봤더니, winget에는 아직 새 버전이 안 올라와 있었어요. 공식 문서에도 winget은 새 버전이 늦게 올라올 수 있다고 나와 있어요. **업데이트를 신경 쓰기 싫으면 공식 설치 스크립트가 더 편해요.**
 

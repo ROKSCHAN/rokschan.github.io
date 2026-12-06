@@ -73,3 +73,4 @@ exclude:
   - README.md
   - 사용법.md
   - .pages.yml
+  - CLAUDE.md

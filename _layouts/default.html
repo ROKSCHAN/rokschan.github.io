@@ -8,42 +8,67 @@
 {% feed_meta %}
 {% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">{% endif %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/png" href="{{ '/assets/images/brand/favicon-32.png' | relative_url }}" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if site.adsense_client != "" %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense_client }}" crossorigin="anonymous"></script>{% endif %}
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <p class="site-name serif"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
-    <p class="intro">{{ site.description }}</p>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="hd">
+  <div class="in hd-in">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 처음으로">
+      <img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="36" height="36">
+      <span class="brand-t">{{ site.title }}</span>
+    </a>
     <nav class="nav" aria-label="주 메뉴">
-      <a class="btn ghost" href="{{ '/' | relative_url }}">전체 글</a>
-      <a class="btn ghost" href="{{ '/categories/' | relative_url }}">카테고리</a>
-      <a class="btn ghost" href="{{ '/tags/' | relative_url }}">태그</a>
-      <a class="btn ghost" href="{{ '/about/' | relative_url }}">소개</a>
-      <form class="search" action="{{ '/search/' | relative_url }}" method="get" role="search">
-        <input class="field" type="search" name="q" placeholder="글 검색" aria-label="글 검색">
-      </form>
+      <a href="{{ '/categories/' | relative_url }}#{{ site.series_category | replace: ' ', '-' }}">{{ site.series_category }}</a>
+      <a href="{{ '/categories/' | relative_url }}">카테고리</a>
+      <a href="{{ '/tags/' | relative_url }}">태그</a>
+      <a href="{{ '/about/' | relative_url }}">소개</a>
     </nav>
+    <a class="icon-btn" href="{{ '/search/' | relative_url }}" aria-label="글 검색">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </a>
   </div>
 </header>
 
-<div class="wrap">
-  <main id="main">
+<main id="main">
 {{ content }}
-  </main>
-  {% include sidebar.html %}
-</div>
+</main>
 
-<footer class="foot">
-  <div class="top-in">
-    <span>© {{ site.time | date: "%Y" }} {{ site.title }}</span>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+<footer class="ft">
+  <div class="in ft-in">
+    <div class="ft-brand">
+      <img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="44" height="44" loading="lazy">
+      <div>
+        <p class="ft-name">{{ site.title }}</p>
+        <p class="ft-tag">{{ site.tagline }}</p>
+      </div>
+    </div>
+    <nav class="ft-nav" aria-label="바닥 메뉴">
+      <a href="{{ '/about/' | relative_url }}">소개</a>
+      <a href="{{ '/contact/' | relative_url }}">문의</a>
+      <a href="{{ '/privacy/' | relative_url }}">개인정보처리방침</a>
+      <a href="{{ site.youtube }}" rel="noopener">유튜브</a>
+      <a href="{{ '/rss.xml' | relative_url }}">RSS</a>
+    </nav>
+    <p class="ft-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · 글과 그림의 무단 전재를 삼가 주세요{% if site.goatcounter != "" %}<span class="visits" hidden> · 누적 방문 <b id="visits"></b></span>{% endif %}</p>
   </div>
 </footer>
-{% if site.goatcounter != "" %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
+{% if site.goatcounter != "" %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/TOTAL.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(d => { if (d && d.count) { document.getElementById('visits').textContent = d.count; document.querySelector('.visits').hidden = false; } })
+  .catch(() => {});
+</script>
+{% endif %}
 </body>
 </html>

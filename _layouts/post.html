@@ -1,31 +1,48 @@
 ---
 layout: default
 ---
-<article class="art">
-  {% assign cat = page.categories | first %}
-  {% if cat %}<a class="cat" href="{{ '/categories/' | relative_url }}#{{ cat | replace: ' ', '-' }}">{{ cat }}</a>{% endif %}
-  <h1>{{ page.title }}</h1>
-  <div class="meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>
-    {% if page.last_modified_at %}<span>수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}</span>{% endif %}
-  </div>
-  {% if page.tags.size > 0 %}
-  <div class="tags post-tags">
-    {% for t in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ t | replace: ' ', '-' }}">#{{ t }}</a>{% endfor %}
-  </div>
-  {% endif %}
-  {% if page.cover %}<img class="cover" src="{{ page.cover | relative_url }}" alt="">{% endif %}
+{% assign cat = page.categories | first %}
+{% assign chars = content | strip_html | strip_newlines | size %}
+{% assign mins = chars | divided_by: 600 | plus: 1 %}
+<article class="art in-narrow">
+  <header class="art-hd">
+    {% if cat %}<a class="kicker" href="{{ '/categories/' | relative_url }}#{{ cat | replace: ' ', '-' }}">{{ cat }}</a>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="art-lead">{{ page.description }}</p>{% endif %}
+    <div class="byline">
+      <img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="40" height="40">
+      <div>
+        <b>{{ page.author | default: site.author }}</b>
+        <span class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>{% if page.last_modified_at %} · 수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}{% endif %} · {{ mins }}분 읽기</span>
+      </div>
+    </div>
+  </header>
+  {% if page.cover %}<img class="cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: '' }}">{% endif %}
   <div class="body">
 {{ content }}
   </div>
+  {% if page.tags.size > 0 %}
+  <div class="chips post-tags">
+    {% for t in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ t | replace: ' ', '-' }}">#{{ t }}</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  <aside class="author">
+    <img src="{{ '/assets/images/brand/munji-mascot.webp' | relative_url }}" alt="식빵 자세로 앉은 검은 고양이 먼지 일러스트" width="120" loading="lazy">
+    <div>
+      <p class="author-n">먼지랩 · 먼지집사</p>
+      <p>코딩을 모르는 직장인이 퇴근 후 AI와 이것저것 만들어 보는 실험실이에요. 글은 Claude와 함께 쓰고, 직접 해 보고 확인한 내용만 올려요. 감독은 고양이 먼지가 맡고 있어요.</p>
+      <p class="author-l"><a href="{{ '/about/' | relative_url }}">먼지랩 소개</a><a href="{{ site.youtube }}" rel="noopener">유튜브 @munjilab</a></p>
+    </div>
+  </aside>
 </article>
 
-<nav class="pn" aria-label="이전 글, 다음 글">
-  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>이전 글</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-  {% if page.next %}<a class="nx" href="{{ page.next.url | relative_url }}"><small>다음 글</small>{{ page.next.title }}</a>{% endif %}
+<nav class="pn in-narrow" aria-label="이전 글, 다음 글">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="nx" href="{{ page.next.url | relative_url }}"><small>다음 글 →</small>{{ page.next.title }}</a>{% endif %}
 </nav>
 
-<section class="cm">
+<section class="cm in-narrow">
   <h2>댓글</h2>
   {% if site.giscus.repo_id != "" %}
   <script src="https://giscus.app/client.js"

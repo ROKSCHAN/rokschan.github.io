@@ -1,8 +1,8 @@
 ---
 title: "Claude와 블로그 만들기 ② GitHub 가입부터 블로그 공개까지"
 date: 2026-12-04 18:05:00 +0900
-category: 클로드 코딩
-tags: [클로드코딩, Claude, 블로그만들기, GitHub Pages, giscus]
+category: 바이브코딩 일지
+tags: [바이브코딩, 클로드코딩, Claude, 블로그만들기, GitHub Pages, giscus]
 description: Claude가 앱 안의 브라우저로 GitHub 저장소를 만들고 블로그 파일 18개를 올려 공개하기까지. 사람이 직접 해야 했던 일과 AI가 해 준 일을 나눠 정리했어요.
 ---
 

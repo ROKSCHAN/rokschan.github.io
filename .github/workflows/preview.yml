@@ -1,0 +1,33 @@
+# 미리보기 빌드: preview/로 시작하는 브랜치에 push하면
+# GitHub Pages와 같은 방식으로 사이트를 만들어 preview-build 브랜치에 올려 둔다.
+# (실제 공개 사이트는 main 브랜치만 반영된다)
+name: preview build
+on:
+  push:
+    branches: ["preview/**"]
+permissions:
+  contents: write
+concurrency:
+  group: preview-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jekyll 빌드 (GitHub Pages와 같은 환경)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: 결과를 preview-build 브랜치에 올리기
+        run: |
+          cd _site
+          sudo chown -R "$(id -u)" .
+          git init -q -b preview-build
+          git config user.name "preview-bot"
+          git config user.email "preview-bot@users.noreply.github.com"
+          echo "source: ${GITHUB_REF_NAME} @ ${GITHUB_SHA}" > PREVIEW_SOURCE.txt
+          git add -A
+          git commit -q -m "preview of ${GITHUB_REF_NAME} ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" preview-build

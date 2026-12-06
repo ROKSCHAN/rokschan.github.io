@@ -1,8 +1,8 @@
 ---
 title: "Claude와 블로그 만들기 ① 티스토리 대신 GitHub Pages를 고른 이유"
 date: 2026-12-04 18:00:00 +0900
-category: 클로드 코딩
-tags: [클로드코딩, Claude, 블로그만들기, GitHub Pages, Jekyll]
+category: 바이브코딩 일지
+tags: [바이브코딩, 클로드코딩, Claude, 블로그만들기, GitHub Pages, Jekyll]
 description: AI 에이전트 Claude에게 "티스토리 같은 블로그를 만들어 달라"고 했더니 벌어진 일. 3부작 중 1편으로, 블로그 방식을 고르기까지의 과정을 정리했어요.
 ---
 

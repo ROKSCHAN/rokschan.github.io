@@ -3,6 +3,7 @@ layout: default
 title: 카테고리
 permalink: /categories/
 ---
+<div class="in-narrow pg">
 <h1 class="page-h">카테고리</h1>
 {% assign cats = site.categories | sort %}
 {% if cats.size == 0 %}<p class="muted">아직 카테고리가 없어요.</p>{% endif %}
@@ -16,3 +17,4 @@ permalink: /categories/
   </ul>
 </section>
 {% endfor %}
+</div>

@@ -1,9 +1,12 @@
 ---
 layout: default
 ---
-<article class="art">
-  <h1 class="page-h">{{ page.title }}</h1>
-  <div class="body" style="margin-top:0">
+<article class="art in-narrow">
+  <header class="art-hd">
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="art-lead">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="body">
 {{ content }}
   </div>
 </article>

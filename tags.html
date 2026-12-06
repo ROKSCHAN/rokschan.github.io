@@ -3,6 +3,7 @@ layout: default
 title: 태그
 permalink: /tags/
 ---
+<div class="in-narrow pg">
 <h1 class="page-h">태그</h1>
 {% assign tags = site.tags | sort %}
 {% if tags.size == 0 %}<p class="muted">아직 태그가 없어요.</p>{% endif %}
@@ -16,3 +17,4 @@ permalink: /tags/
   </ul>
 </section>
 {% endfor %}
+</div>

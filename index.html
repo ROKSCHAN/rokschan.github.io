@@ -1,19 +1,80 @@
 ---
 layout: default
 ---
-<h1 class="sr-only">{{ site.title }}</h1>
+<h1 class="sr-only">{{ site.title }} — {{ site.tagline }}</h1>
+
 {% if site.posts.size == 0 %}
-<div class="empty"><h2>아직 글이 없어요</h2><p class="muted">첫 이야기를 기다리고 있어요.</p></div>
-{% endif %}
-{% for post in site.posts %}
-{% assign cat = post.categories | first %}
-<a class="post-row" href="{{ post.url | relative_url }}">
-  <span class="cat">{{ cat | default: "미분류" }}</span>
-  <h2>{{ post.title }}</h2>
-  <p class="ex">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}</p>
-  <div class="meta">
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time>
-    {% for t in post.tags limit: 4 %}<span>#{{ t }}</span>{% endfor %}
+<div class="in empty"><h2>아직 글이 없어요</h2><p class="muted">첫 실험 기록을 준비하고 있어요.</p></div>
+{% else %}
+{% assign hero = site.posts.first %}
+{% assign hcat = hero.categories | first %}
+<section class="in hero" aria-label="최신 글">
+  <a class="hero-img" href="{{ hero.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ hero.cover | default: '/assets/images/brand/munji-lab-scene.webp' | relative_url }}" alt="" width="1200" height="900">
+  </a>
+  <div class="hero-t">
+    <p class="kicker"><span class="new">NEW</span>{{ hcat | default: "미분류" }}</p>
+    <h2><a href="{{ hero.url | relative_url }}">{{ hero.title }}</a></h2>
+    <p class="hero-ex">{{ hero.description | default: hero.excerpt | strip_html | strip_newlines | truncate: 140 }}</p>
+    <p class="meta"><time datetime="{{ hero.date | date_to_xmlschema }}">{{ hero.date | date: "%Y. %-m. %-d." }}</time><span>먼지집사</span></p>
   </div>
-</a>
-{% endfor %}
+</section>
+{% endif %}
+
+<section class="in lab" aria-label="먼지랩 소개">
+  <img src="{{ '/assets/images/brand/munji-curious.webp' | relative_url }}" alt="동그란 눈으로 쳐다보는 검은 고양이 먼지 일러스트" width="120" height="106" loading="lazy">
+  <div>
+    <p class="lab-h">여기는 먼지가 감독하는 작은 실험실이에요</p>
+    <p class="muted">코딩을 모르는 직장인 먼지집사가 Claude 같은 AI에게 일을 시켜 보고, 잘 된 것도 막힌 것도 그대로 기록해요.</p>
+  </div>
+  <a class="btn" href="{{ '/about/' | relative_url }}">먼지랩 소개</a>
+</section>
+
+{% assign cats = site.categories | sort %}
+{% if cats.size > 0 %}
+<nav class="in chips cat-chips" aria-label="카테고리">
+  <a class="chip on" href="{{ '/' | relative_url }}">전체 <span>{{ site.posts.size }}</span></a>
+  {% for c in cats %}<a class="chip" href="{{ '/categories/' | relative_url }}#{{ c[0] | replace: ' ', '-' }}">{{ c[0] }} <span>{{ c[1].size }}</span></a>{% endfor %}
+</nav>
+{% endif %}
+
+{% if site.posts.size > 1 %}
+<section class="in" aria-labelledby="recent-h">
+  <h2 class="sec-h" id="recent-h">최근 실험 기록</h2>
+  <div class="grid">
+    {% for post in site.posts offset: 1 limit: 12 %}
+    {% assign pcat = post.categories | first %}
+    <a class="card" href="{{ post.url | relative_url }}">
+      {% if post.cover %}
+      <span class="thumb"><img src="{{ post.cover | relative_url }}" alt="" loading="lazy"></span>
+      {% else %}
+      <span class="thumb thumb-empty" aria-hidden="true"><span>{{ pcat | default: "먼지랩" }}</span><img src="{{ '/assets/images/brand/munji-mascot.webp' | relative_url }}" alt="" loading="lazy"></span>
+      {% endif %}
+      <span class="kicker">{{ pcat | default: "미분류" }}</span>
+      <h3>{{ post.title }}</h3>
+      <span class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y. %-m. %-d." }}</time></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% assign series = site.categories[site.series_category] %}
+{% if series and series.size > 0 %}
+{% assign series_asc = series | sort: "date" %}
+<section class="band" aria-labelledby="series-h">
+  <div class="in band-in">
+    <div class="band-t">
+      <p class="kicker">연재</p>
+      <h2 id="series-h">{{ site.series_category }}</h2>
+      <p>코딩을 모르는 직장인이 AI와 블로그를 0부터 만드는 과정을 순서대로 기록하고 있어요.</p>
+      <a class="band-more" href="{{ '/categories/' | relative_url }}#{{ site.series_category | replace: ' ', '-' }}">전체 {{ series.size }}편 보기 →</a>
+    </div>
+    <ol class="band-list">
+      {% for p in series_asc limit: 5 %}
+      <li><a href="{{ p.url | relative_url }}"><span class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span class="bt">{{ p.title }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

@@ -58,9 +58,43 @@
       <a href="{{ site.youtube }}" rel="noopener">유튜브</a>
       <a href="{{ '/rss.xml' | relative_url }}">RSS</a>
     </nav>
-    <p class="ft-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · 글과 그림의 무단 전재를 삼가 주세요{% if site.goatcounter != "" %}<span class="visits" hidden> · 누적 방문 <b id="visits"></b></span>{% endif %}</p>
+    <p class="ft-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · 글과 그림의 무단 전재를 삼가 주세요 · 배경음악: 먼지랩 테마 (Suno로 만든 AI 음악){% if site.goatcounter != "" %}<span class="visits" hidden> · 누적 방문 <b id="visits"></b></span>{% endif %}</p>
   </div>
 </footer>
+<div class="bgm">
+  <button class="bgm-btn" type="button" aria-pressed="false" aria-label="먼지랩 테마 음악 켜기">
+    <span class="bgm-ic" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="bgm-t">먼지 테마</span>
+  </button>
+  <audio id="bgm" src="{{ '/assets/audio/munjilab-theme.mp3' | relative_url }}" preload="none" loop></audio>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('bgm'), b = document.querySelector('.bgm-btn'), K = 'munjilab-bgm';
+  if (!a || !b) return;
+  a.volume = 0.35;
+  function load() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
+  function save(on) { try { localStorage.setItem(K, JSON.stringify({ on: on, t: a.currentTime || 0 })); } catch (e) {} }
+  function ui(on) {
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? '먼지랩 테마 음악 끄기' : '먼지랩 테마 음악 켜기');
+    b.classList.toggle('on', on);
+  }
+  function play() { return a.play().then(function () { ui(true); save(true); }); }
+  b.addEventListener('click', function () {
+    if (a.paused) { play().catch(function () { ui(false); }); }
+    else { a.pause(); ui(false); save(false); }
+  });
+  // 다른 글로 넘어가도 이어 듣기 (브라우저가 자동 재생을 막으면 버튼만 꺼진 상태로 둔다)
+  var st = load();
+  if (st.on) {
+    a.preload = 'auto';
+    a.addEventListener('loadedmetadata', function () { if (st.t) a.currentTime = st.t % (a.duration || 1); }, { once: true });
+    play().catch(function () { ui(false); });
+  }
+  window.addEventListener('pagehide', function () { save(!a.paused); });
+})();
+</script>
 {% if site.goatcounter != "" %}
 <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>

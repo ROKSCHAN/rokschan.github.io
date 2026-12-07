@@ -38,9 +38,7 @@ description: "가비아에서 산 .com 도메인을 깃허브 페이지 블로�
 
 도메인 검색, 결제, 로그인은 제가 직접 했어요. Claude는 결제나 로그인을 대신하지 않아요.
 
-결제하면서 **소유자 정보 비공개** 설정을 켰어요. 도메인 소유자 정보는 누구나 조회할 수 있는 경우가 있어서, 익명 블로그라면 꼭 확인하세요.
-
-**[집사님 확인: 소유자 정보 비공개가 무료였는지, 기본으로 켜져 있었는지]**
+한 가지 아쉬운 점이 있었어요. 도메인 소유자 정보는 'WHOIS'라는 공개 조회로 누구나 볼 수 있는 경우가 있어서 비공개 설정을 하려 했는데, 폰으로 결제할 때는 그런 메뉴를 찾지 못했어요. 익명으로 블로그를 운영한다면 결제한 뒤 WHOIS 조회로 내 이름과 연락처가 보이는지 꼭 확인하세요.
 
 ## 2단계: 가비아 DNS에 레코드 넣기
 
@@ -59,7 +57,7 @@ DNS는 인터넷의 주소록이라고 생각하면 쉬워요. "munjilab.com이�
 - **A 레코드**: "이 이름은 이 서버 번호로 가라"는 뜻이에요. `@`는 도메인 자체(munjilab.com)를 말해요. GitHub 공식 문서에 나온 주소 4개를 모두 넣었어요.
 - **CNAME 레코드**: "www가 붙은 주소는 이 이름과 같다"는 뜻이에요. 값에는 저장소 이름 없이 `아이디.github.io`만 넣어요. GitHub은 www를 함께 설정하라고 권해요.
 
-**[집사님 확인: 가비아 DNS 입력을 Claude가 브라우저로 했는지, 직접 했는지. 헷갈린 화면이 있었다면 한 줄]**
+DNS 입력은 제가 직접 했어요. Claude가 넣을 값을 위 표처럼 정리해 줬고, 저는 폰으로 가비아 화면에 넣었어요.
 
 ### 이것만은 하지 마세요: `*` 레코드
 
@@ -78,7 +76,7 @@ DNS만 바꾼다고 끝나지 않아요. 블로그 쪽에도 "내 주소는 이�
 - 예전 주소(`rokschan.github.io`)로 들어가도 **새 주소로 자동으로 넘어가요.** 이미 공유한 링크가 깨지지 않아서 다행이었어요.
 - GitHub 문서에 따르면 DNS 변경이 퍼지는 데 **최대 24시간**까지 걸릴 수 있어요. 바로 안 열려도 조금 기다려 보세요.
 
-**[집사님 보태기: 폰으로 munjilab.com이 처음 열렸을 때 느낌 한 줄]**
+munjilab.com이 처음 열렸을 때는 **제 연구실이 생긴 느낌**이었어요. Claude와 대화만 해도 이렇게 만들 수 있구나 싶어 신기했어요.
 
 ## 5단계: 검색엔진과 채널에 새 주소 알리기
 
@@ -114,7 +112,7 @@ DNS만 바꾼다고 끝나지 않아요. 블로그 쪽에도 "내 주소는 이�
 
 | 사람(나) | Claude |
 |---|---|
-| 도메인 결제와 로그인 | DNS에 넣을 값 정리 |
+| 도메인 결제, 가비아 DNS 입력 | DNS에 넣을 값 정리 |
 | 네이버 등록·확인 버튼 | `CNAME` 파일, `_config.yml` 수정 |
 | 폰으로 사이트 확인 | DNS 조회로 연결 확인 |
 | 도메인 인증·HTTPS (저녁) | 구글 서치 콘솔 등록, 유튜브 링크 변경 |
@@ -140,3 +138,4 @@ DNS만 바꾼다고 끝나지 않아요. 블로그 쪽에도 "내 주소는 이�
 - GitHub Docs, Managing a custom domain for your GitHub Pages site: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site (A 레코드 주소, www CNAME 권장, 와일드카드 경고, DNS 반영 최대 24시간, Enforce HTTPS)
 - GitHub Docs, Verifying your custom domain for GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages (도메인 인증 위치와 TXT 레코드)
 - 도메인 가격: 2026년 12월 가비아 결제 화면 기준 (직접 결제)
+- Amazon Route 53 개발자 안내서, 도메인 연락처 정보의 개인 정보 보호: https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/domain-privacy-protection.html (개인 정보 보호가 없으면 WHOIS로 등록 연락처가 조회될 수 있음)

@@ -40,7 +40,9 @@ description: "가비아에서 산 .com 도메인을 깃허브 페이지 블로�
 
 도메인 검색, 결제, 로그인은 제가 직접 했어요. Claude는 결제나 로그인을 대신하지 않아요.
 
-한 가지 아쉬운 점이 있었어요. 도메인 소유자 정보는 'WHOIS'라는 공개 조회로 누구나 볼 수 있는 경우가 있어서 비공개 설정을 하려 했는데, 폰으로 결제할 때는 그런 메뉴를 찾지 못했어요. 익명으로 블로그를 운영한다면 결제한 뒤 WHOIS 조회로 내 이름과 연락처가 보이는지 꼭 확인하세요.
+한 가지 걱정이 있었어요. 도메인 소유자 정보는 'WHOIS'라는 공개 조회로 누구나 볼 수 있는 경우가 있거든요. 그래서 비공개 설정을 하려 했는데, 폰으로 결제할 때는 그런 메뉴를 찾지 못했어요.
+
+그래서 결제한 뒤 직접 조회해 봤어요. ICANN 조회 도구와 가비아의 공개 조회 결과에서 **등록자 이름, 이메일, 전화번호, 주소는 모두 가려져 있었고**, 국가(KR)와 가비아의 연락 양식 주소만 보였어요. 다만 등록 업체나 시기에 따라 다를 수 있으니, 익명으로 운영한다면 결제한 뒤 꼭 직접 조회해 보세요.
 
 ## 2단계: 가비아 DNS에는 어떤 레코드를 넣나요?
 
@@ -138,7 +140,7 @@ GitHub 계정 설정에서 도메인을 인증하고, 저장소 설정에서 'En
 
 ### 도메인을 사면 내 이름과 연락처가 공개되나요?
 
-공개 조회(WHOIS)에서 보이는 경우가 있어요. 익명으로 운영한다면 결제한 뒤 꼭 조회해 보세요. 저는 폰으로 결제할 때 비공개 메뉴를 찾지 못했어요.
+제 경우(2026년 12월, 가비아 .com)에는 공개 조회에서 이름과 연락처가 가려져 있었어요. 국가와 연락 양식 주소만 보였어요. 업체마다 다를 수 있으니 결제 후 ICANN 조회 도구(lookup.icann.org)에서 직접 확인해 보세요.
 
 ## 정리
 
@@ -158,4 +160,5 @@ GitHub 계정 설정에서 도메인을 인증하고, 저장소 설정에서 'En
 - GitHub Docs, Managing a custom domain for your GitHub Pages site: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site (A 레코드 주소, www CNAME 권장, 와일드카드 경고, DNS 반영 최대 24시간, Enforce HTTPS)
 - GitHub Docs, Verifying your custom domain for GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages (도메인 인증 위치와 TXT 레코드)
 - 도메인 가격: 2026년 12월 가비아 결제 화면 기준 (직접 결제)
+- ICANN Registration Data Lookup Tool: https://lookup.icann.org (munjilab.com 조회, 2026년 12월 7일. 등록자 이름·연락처는 가려져 있음)
 - Amazon Route 53 개발자 안내서, 도메인 연락처 정보의 개인 정보 보호: https://docs.aws.amazon.com/ko_kr/Route53/latest/DeveloperGuide/domain-privacy-protection.html (개인 정보 보호가 없으면 WHOIS로 등록 연락처가 조회될 수 있음)

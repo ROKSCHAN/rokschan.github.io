@@ -4,7 +4,7 @@
 
 ## 배포
 - `main` 브랜치가 곧 공개 사이트다.
-- 디자인·구조 변경은 `preview/<이름>` 브랜치에 push → `.github/workflows/preview.yml`이 빌드 결과를 `preview-build` 브랜치에 올림 → 그 HTML을 받아 화면 캡처로 확인하고 운영자 승인 후 main에 합친다. `main`에 push하면 1~2분 뒤 https://rokschan.github.io 에 반영된다.
+- 디자인·구조 변경은 `preview/<이름>` 브랜치에 push → `.github/workflows/preview.yml`이 빌드 결과를 `preview-build` 브랜치에 올림 → 그 HTML을 받아 화면 캡처로 확인하고 운영자 승인 후 main에 합친다. `main`에 push하면 1~2분 뒤 https://munjilab.com 에 반영된다. (루트의 `CNAME` 파일이 도메인 연결이므로 지우지 않는다)
 - 운영자가 승인하지 않은 글이나 디자인 변경은 `main`에 올리지 않는다. 초안은 `_drafts/`에 두거나 front matter에 `published: false`를 넣는다.
 
 ## 구조

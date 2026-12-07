@@ -22,7 +22,7 @@ permalink: /posts/:title/
 # 구글 서치 콘솔 → "HTML 태그" 방식에서 content="..." 안의 값만 붙여 넣기
 google_site_verification: ""
 # 네이버 서치어드바이저 → "HTML 태그" 방식에서 content="..." 안의 값만 붙여 넣기
-naver_site_verification: ""
+naver_site_verification: "d30ec6101470ca8583f4fe577c1eb3c30208f090"
 
 # ── 댓글 (giscus) ──────────────────────────────
 # https://giscus.app/ko 에서 저장소를 입력하면 나오는 값들을 붙여 넣기

@@ -29,7 +29,7 @@ image: /assets/images/slug/cover.png   # 선택, 링크 공유 미리보기. 없
 ```
 
 ## 절대 지우거나 바꾸지 말 것
-- `google1153ae65d0811c11.html`, `naver2cd05696116a5680ce05dfb7dc4dd960.html` (검색엔진 소유 확인 파일)
+- `google1153ae65d0811c11.html`, `naver2cd05696116a5680ce05dfb7dc4dd960.html`, `naverffabc5e4e2abb74f0aa1e749af0c7f53.html` (검색엔진 소유 확인 파일), `_config.yml`의 `naver_site_verification` 값
 - `_config.yml`의 `giscus` 값 (댓글 연결)
 
 ## 글쓰기 원칙

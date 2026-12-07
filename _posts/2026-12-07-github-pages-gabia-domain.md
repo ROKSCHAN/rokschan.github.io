@@ -100,7 +100,7 @@ munjilab.com이 처음 열렸을 때는 **제 연구실이 생긴 느낌**이었
 GitHub 계정 설정에서 도메인을 인증하고, 저장소 설정에서 'Enforce HTTPS'를 켜면 돼요. 저는 퇴근하고 집 PC에서 했고, 둘 다 몇 분 만에 끝났어요.
 
 1. **GitHub에서 도메인 인증하기**: 저장소 설정이 아니라 **내 프로필 Settings → Pages**에서 'Add a domain'을 누르고 도메인을 넣으면, GitHub이 TXT 레코드 하나를 알려 줘요. 가비아 DNS 관리에서 타입은 TXT, 호스트는 `_github-pages-challenge-`로 시작하는 이름, 값은 GitHub이 준 코드로 레코드를 추가하고 저장했어요. 가비아는 호스트 칸 뒤에 `.munjilab.com`을 자동으로 붙여 주니까 앞부분만 넣으면 돼요. 저장하고 GitHub에서 'Verify'를 누르니 바로 **Verified**로 바뀌었어요. 이렇게 해 두면 다른 GitHub 사용자가 내 도메인을 가로챌 수 없어요. 인증용 TXT 레코드는 지우지 않고 그대로 뒀어요.
-2. **HTTPS 강제 켜기**: 저장소 Settings → Pages로 가니 'DNS check successful'이 떠 있었고, **Enforce HTTPS** 체크박스도 바로 켤 수 있었어요. GitHub 문서에 따르면 인증서 발급 때문에 이 옵션이 켜지기까지 최대 24시간이 걸릴 수 있어요. 저는 도메인을 연결하고 반나절쯤 지난 뒤라 기다리지 않아도 됐던 것 같아요.
+2. **HTTPS 강제 켜기**: 저장소 Settings → Pages로 가니 'DNS check successful'이 떠 있었고, **Enforce HTTPS** 체크박스도 바로 켤 수 있었어요. GitHub 문서에 따르면 인증서 발급 때문에 이 옵션이 켜지기까지 최대 24시간이 걸릴 수 있어요. 저는 바로 켜졌지만, 회색으로 눌리지 않으면 조금 기다렸다가 다시 들어가 보세요.
 
 ## 시행착오
 

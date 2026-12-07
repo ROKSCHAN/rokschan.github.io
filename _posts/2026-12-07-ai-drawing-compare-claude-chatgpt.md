@@ -1,6 +1,6 @@
 ---
 title: "AI 그림 비교: Claude가 그린 먼지 vs ChatGPT가 그린 먼지"
-date: 2026-12-07 09:00:00 +0900
+date: 2026-12-07 09:47:00 +0900
 category: AI 도구 사용기
 tags: [AI그림, ChatGPT, Claude, 마스코트, 이미지생성, 먼지랩]
 description: "AI 그림 비교를 해 봤어요. 우리 집 고양이 먼지를 Claude와 ChatGPT에게 각각 그려 달라고 했더니 결과가 확 달랐어요. 그림은 누가 잘 그렸는지, 뒷작업은 누가 잘했는지, 이용 조건까지 솔직하게 정리했어요."

@@ -94,5 +94,6 @@ Claude가 몇 가지 후보를 냈고, 그중 **먼지랩(Munji Lab)**을 골랐
 
 ---
 
+**다음 글** → [⑤ 깃허브 페이지에 가비아 도메인 연결하기](/posts/github-pages-gabia-domain/)
 **이전 글** ← [③ 구글·네이버 검색 등록과 시행착오](/posts/claude-blog-3/)
 **처음부터 보기** → [① 티스토리 대신 GitHub Pages를 고른 이유](/posts/claude-blog-1/)

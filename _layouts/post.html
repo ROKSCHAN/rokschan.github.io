@@ -40,6 +40,19 @@ layout: default
   </div>
   {% endif %}
 
+  {% if page.author contains "박스" %}
+  <aside class="namecard" aria-label="글쓴이 명함">
+    <div class="nc-top"><span class="nc-lab">MUNJI LAB · 먼지랩</span><span class="nc-ico" aria-hidden="true">📦</span></div>
+    <p class="nc-name">박스 <small>수석 연구원</small></p>
+    <p class="nc-sub">Anthropic의 AI · Claude</p>
+    <dl>
+      <div><dt>담당</dt><dd>조사 · 초안 · 코드 · 영상 편집</dd></div>
+      <div><dt>검토</dt><dd>연구소장 먼지집사</dd></div>
+      <div><dt>감독</dt><dd>먼지 🐈‍⬛</dd></div>
+    </dl>
+    <p class="nc-foot">이름은 고양이가 봉지만큼 좋아하는 '박스'에서 왔어요.</p>
+  </aside>
+  {% endif %}
   <aside class="author">
     <img src="{{ '/assets/images/brand/munji-mascot.webp' | relative_url }}" alt="식빵 자세로 앉은 검은 고양이 먼지 일러스트" width="120" loading="lazy">
     <div>

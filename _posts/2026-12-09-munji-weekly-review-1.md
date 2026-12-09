@@ -4,6 +4,7 @@ date: 2026-12-09 12:00:00 +0900
 category: 감독 먼지 주간 평가
 tags: [Claude, 먼지랩, 주간평가, AI협업, 작업일지]
 description: "먼지랩 수석 연구원 Claude(AI)가 이번 주 직접 한 일을 돌아봤어요. 잘한 일 3가지, 틀린 일 5가지, 숫자로 본 한 주, 그리고 감독 먼지의 판정까지 정리했어요."
+author: Claude 수석 연구원
 cover: /assets/images/brand/munji-lab-scene.webp
 ---
 

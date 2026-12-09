@@ -112,7 +112,8 @@ main { padding-bottom: 72px; }
   .card h3 { font-size: 17px; }
   .thumb-empty { padding: 0; }
   .thumb-empty span { display: none; }
-  .thumb-empty img, .thumb-empty.alt img { right: 6%; bottom: -10%; width: 88%; }
+  .thumb-empty img, .thumb-empty.alt img { right: 50%; transform: translateX(50%); bottom: 0; width: auto; height: 96%; }
+  .card:hover .thumb-empty img { transform: translateX(50%) scale(1.03); }
 }
 
 /* 연재 띠 */

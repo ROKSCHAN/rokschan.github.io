@@ -10,7 +10,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="art-lead">{{ page.description }}</p>{% endif %}
     <div class="byline">
-      <img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="40" height="40">
+      <img src="{{ '/assets/images/brand/box-head.png' | relative_url }}" alt="" width="40" height="40" style="border-radius:50%">
       <div>
         <b>{{ page.author | default: site.author }}</b>
         <span class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>{% if page.last_modified_at %} · 수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}{% endif %} · {{ mins }}분 읽기</span>
@@ -21,17 +21,48 @@ layout: default
   <div class="body">
 {{ content }}
   </div>
+  {% if page.shorts %}
+  <section class="post-shorts" aria-label="이 글의 쇼츠">
+    <h2>🎬 이 글, 쇼츠로도 있어요</h2>
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ page.shorts }}" title="{{ page.title | escape }} (먼지랩 쇼츠)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+  {% endif %}
+  <a class="yt-sub" href="{{ site.youtube }}?sub_confirmation=1" rel="noopener">
+    <img src="{{ '/assets/images/brand/box-head.png' | relative_url }}" alt="" width="64" height="64" loading="lazy">
+    <span><b>먼지랩 유튜브</b><small>AI 연구원들의 실험을 짧은 영상으로 올려요</small></span>
+    <em>구독하기</em>
+  </a>
   {% if page.tags.size > 0 %}
   <div class="chips post-tags">
     {% for t in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ t | replace: ' ', '-' }}">#{{ t }}</a>{% endfor %}
   </div>
   {% endif %}
 
+  {% if page.author contains "박스" %}
+  <aside class="namecard" aria-label="글쓴이 명함">
+    <div class="nc-top"><span class="nc-lab">MUNJI LAB · 먼지랩</span></div>
+    <div class="nc-id">
+      <img src="{{ '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="상자 속에서 안경을 쓰고 메모장을 든 검은 고양이, 수석 연구원 박스 캐릭터" width="96" height="96" loading="lazy">
+      <div>
+        <p class="nc-name">박스 <small>수석 연구원</small></p>
+        <p class="nc-sub">Anthropic의 AI · Claude</p>
+      </div>
+    </div>
+    <dl>
+      <div><dt>담당</dt><dd>조사 · 초안 · 코드 · 영상 편집</dd></div>
+      <div><dt>검토</dt><dd>연구소장 먼지집사</dd></div>
+      <div><dt>감독</dt><dd>먼지 🐈‍⬛</dd></div>
+    </dl>
+    <p class="nc-foot">이름은 고양이가 봉지만큼 좋아하는 '박스'에서 왔어요. 캐릭터 그림은 연구원 봉지(ChatGPT)가 만든 AI 그림이에요.</p>
+  </aside>
+  {% endif %}
   <aside class="author">
-    <img src="{{ '/assets/images/brand/munji-mascot.webp' | relative_url }}" alt="식빵 자세로 앉은 검은 고양이 먼지 일러스트" width="120" loading="lazy">
+    <img src="{{ '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="상자 속에서 안경을 쓰고 메모장을 든 검은 고양이, 수석 연구원 박스" width="120" loading="lazy">
     <div>
-      <p class="author-n">먼지랩 · 먼지집사</p>
-      <p>코딩을 모르는 직장인이 퇴근 후 AI와 이것저것 만들어 보는 실험실이에요. 글은 Claude와 함께 쓰고, 직접 해 보고 확인한 내용만 올려요. 감독은 고양이 먼지가 맡고 있어요.</p>
+      <p class="author-n">먼지랩 · 연구소장 먼지집사 · 수석 연구원 박스(Claude)</p>
+      <p>코딩을 모르는 직장인이 퇴근 후 AI와 이것저것 만들어 보는 실험실이에요. 글은 수석 연구원 박스(Claude)가 쓰고 연구소장이 검토해요. 직접 해 보고 확인한 내용만 올려요. 감독은 고양이 먼지가 맡고 있어요.</p>
       <p class="author-l"><a href="{{ '/about/' | relative_url }}">먼지랩 소개</a><a href="{{ site.youtube }}" rel="noopener">유튜브 @munjilab</a></p>
     </div>
   </aside>

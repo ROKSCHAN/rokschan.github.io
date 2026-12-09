@@ -235,3 +235,33 @@ main { padding-bottom: 72px; }
 .voice-compare { padding: 16px 18px; border-radius: 14px; background: var(--acc-soft); }
 .voice-compare p { margin: 12px 0 4px; font-size: 15px; }
 .voice-compare p:first-child { margin-top: 0; }
+
+/* 글 끝 유튜브 */
+.post-shorts { margin-top: 40px; }
+.post-shorts h2 { font-size: 20px; margin: 0 0 14px; text-align: center; }
+.yt-sub { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-decoration: none; color: inherit; }
+.yt-sub img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.yt-sub span { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.yt-sub b { font-size: 16px; }
+.yt-sub small { color: var(--mute); font-size: 14px; }
+.yt-sub em { font-style: normal; font-weight: 800; font-size: 15px; color: #fff; background: #e62117; padding: 9px 14px; border-radius: 999px; flex: none; }
+.yt-sub:hover em { filter: brightness(1.08); }
+
+/* 글쓴이 명함 */
+.namecard { max-width: 400px; margin: 40px auto 0; padding: 20px 22px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--acc); box-shadow: 0 8px 24px rgba(27,24,21,.08); }
+.nc-top { display: flex; justify-content: space-between; align-items: center; }
+.nc-lab { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--acc); }
+.nc-ico { font-size: 26px; }
+.nc-name { font-size: 28px; font-weight: 900; margin: 10px 0 0; }
+.nc-name small { font-size: 15px; font-weight: 700; color: var(--mute); margin-left: 6px; }
+.nc-sub { color: var(--mute); font-size: 14px; margin: 2px 0 14px; }
+.namecard dl { margin: 0; border-top: 1px dashed var(--line); padding-top: 12px; }
+.namecard dl div { display: flex; gap: 12px; font-size: 15px; line-height: 1.9; }
+.namecard dt { width: 34px; flex: none; color: var(--mute); font-weight: 700; }
+.namecard dd { margin: 0; }
+.nc-foot { margin: 12px 0 0; font-size: 13px; color: var(--mute); }
+
+.nc-id { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.nc-id img { width: 96px; height: 96px; border-radius: 50%; background: var(--acc-soft); flex: none; }
+.nc-id .nc-name { margin-top: 0; }
+.author img, .lab > img { border-radius: 50%; }

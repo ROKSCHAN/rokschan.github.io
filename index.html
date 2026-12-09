@@ -9,8 +9,8 @@ layout: default
 {% assign hero = site.posts.first %}
 {% assign hcat = hero.categories | first %}
 <section class="in hero" aria-label="최신 글">
-  <a class="hero-img" href="{{ hero.url | relative_url }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ hero.cover | default: '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="" width="1200" height="900">
+  <a class="hero-img{% unless hero.cover %} hero-img-brand{% endunless %}" href="{{ hero.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ hero.cover | default: '/assets/images/brand/researcher-box-cut.webp' | relative_url }}" alt="" width="1200" height="900">
   </a>
   <div class="hero-t">
     <p class="kicker"><span class="new">NEW</span>{{ hcat | default: "미분류" }}</p>
@@ -49,7 +49,7 @@ layout: default
       <span class="thumb"><img src="{{ post.cover | relative_url }}" alt="" loading="lazy"></span>
       {% else %}
       {% assign odd = forloop.index | modulo: 2 %}
-      <span class="thumb thumb-empty{% if odd == 0 %} alt{% endif %}" aria-hidden="true"><span>{{ pcat | default: "먼지랩" }}</span><img src="{{ '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="" loading="lazy"></span>
+      <span class="thumb thumb-empty{% if odd == 0 %} alt{% endif %}" aria-hidden="true"><span>{{ pcat | default: "먼지랩" }}</span><img src="{{ '/assets/images/brand/researcher-box-cut.webp' | relative_url }}" alt="" loading="lazy"></span>
       {% endif %}
       <span class="kicker">{{ pcat | default: "미분류" }}</span>
       <h3>{{ post.title }}</h3>

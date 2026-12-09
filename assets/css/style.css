@@ -103,8 +103,8 @@ main { padding-bottom: 72px; }
 .card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .thumb-empty { position: relative; padding: 18px; }
 .thumb-empty span { position: relative; z-index: 1; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; display: block; max-width: 70%; }
-.thumb-empty img { position: absolute; right: -6%; bottom: -8%; width: 70%; height: auto; object-fit: contain; }
-.thumb-empty.alt img { right: 4%; bottom: -14%; width: 62%; }
+.thumb-empty img { position: absolute; right: 6%; bottom: 0; width: auto; height: 80%; object-fit: contain; }
+.thumb-empty.alt img { right: 6%; bottom: 0; width: auto; height: 80%; }
 @media (max-width: 560px) {
   .grid { gap: 0; }
   .card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -112,7 +112,8 @@ main { padding-bottom: 72px; }
   .card h3 { font-size: 17px; }
   .thumb-empty { padding: 0; }
   .thumb-empty span { display: none; }
-  .thumb-empty img, .thumb-empty.alt img { right: 6%; bottom: -10%; width: 88%; }
+  .thumb-empty img, .thumb-empty.alt img { right: 50%; transform: translateX(50%); bottom: 0; width: auto; height: 96%; }
+  .card:hover .thumb-empty img { transform: translateX(50%) scale(1.03); }
 }
 
 /* 연재 띠 */
@@ -265,3 +266,6 @@ main { padding-bottom: 72px; }
 .nc-id img { width: 96px; height: 96px; border-radius: 50%; background: var(--acc-soft); flex: none; }
 .nc-id .nc-name { margin-top: 0; }
 .author img, .lab > img { border-radius: 50%; }
+.yt-sub img { border-radius: 50%; }
+
+.hero-img-brand img { object-fit: contain; padding: 6% 8% 0; object-position: center bottom; }

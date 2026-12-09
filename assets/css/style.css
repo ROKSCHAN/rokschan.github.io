@@ -264,3 +264,4 @@ main { padding-bottom: 72px; }
 .nc-id { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 .nc-id img { width: 96px; height: 96px; border-radius: 50%; background: var(--acc-soft); flex: none; }
 .nc-id .nc-name { margin-top: 0; }
+.author img, .lab > img { border-radius: 50%; }

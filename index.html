@@ -16,7 +16,7 @@ layout: default
     <p class="kicker"><span class="new">NEW</span>{{ hcat | default: "미분류" }}</p>
     <h2><a href="{{ hero.url | relative_url }}">{{ hero.title }}</a></h2>
     <p class="hero-ex">{{ hero.description | default: hero.excerpt | strip_html | strip_newlines | truncate: 140 }}</p>
-    <p class="meta"><time datetime="{{ hero.date | date_to_xmlschema }}">{{ hero.date | date: "%Y. %-m. %-d." }}</time><span>먼지집사</span></p>
+    <p class="meta"><time datetime="{{ hero.date | date_to_xmlschema }}">{{ hero.date | date: "%Y. %-m. %-d." }}</time><span>{{ hero.author | default: site.author }}</span></p>
   </div>
 </section>
 {% endif %}

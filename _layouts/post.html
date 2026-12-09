@@ -10,7 +10,7 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="art-lead">{{ page.description }}</p>{% endif %}
     <div class="byline">
-      <img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="40" height="40">
+      {% if page.author contains "박스" %}<img src="{{ '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="" width="40" height="40" style="border-radius:50%">{% else %}<img src="{{ '/assets/images/brand/munji-head.png' | relative_url }}" alt="" width="40" height="40">{% endif %}
       <div>
         <b>{{ page.author | default: site.author }}</b>
         <span class="muted"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y. %-m. %-d." }}</time>{% if page.last_modified_at %} · 수정 {{ page.last_modified_at | date: "%Y. %-m. %-d." }}{% endif %} · {{ mins }}분 읽기</span>
@@ -42,15 +42,20 @@ layout: default
 
   {% if page.author contains "박스" %}
   <aside class="namecard" aria-label="글쓴이 명함">
-    <div class="nc-top"><span class="nc-lab">MUNJI LAB · 먼지랩</span><span class="nc-ico" aria-hidden="true">📦</span></div>
-    <p class="nc-name">박스 <small>수석 연구원</small></p>
-    <p class="nc-sub">Anthropic의 AI · Claude</p>
+    <div class="nc-top"><span class="nc-lab">MUNJI LAB · 먼지랩</span></div>
+    <div class="nc-id">
+      <img src="{{ '/assets/images/brand/researcher-box.webp' | relative_url }}" alt="상자 속에서 안경을 쓰고 메모장을 든 검은 고양이, 수석 연구원 박스 캐릭터" width="96" height="96" loading="lazy">
+      <div>
+        <p class="nc-name">박스 <small>수석 연구원</small></p>
+        <p class="nc-sub">Anthropic의 AI · Claude</p>
+      </div>
+    </div>
     <dl>
       <div><dt>담당</dt><dd>조사 · 초안 · 코드 · 영상 편집</dd></div>
       <div><dt>검토</dt><dd>연구소장 먼지집사</dd></div>
       <div><dt>감독</dt><dd>먼지 🐈‍⬛</dd></div>
     </dl>
-    <p class="nc-foot">이름은 고양이가 봉지만큼 좋아하는 '박스'에서 왔어요.</p>
+    <p class="nc-foot">이름은 고양이가 봉지만큼 좋아하는 '박스'에서 왔어요. 캐릭터 그림은 연구원 봉지(ChatGPT)가 만든 AI 그림이에요.</p>
   </aside>
   {% endif %}
   <aside class="author">

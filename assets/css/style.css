@@ -260,3 +260,7 @@ main { padding-bottom: 72px; }
 .namecard dt { width: 34px; flex: none; color: var(--mute); font-weight: 700; }
 .namecard dd { margin: 0; }
 .nc-foot { margin: 12px 0 0; font-size: 13px; color: var(--mute); }
+
+.nc-id { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.nc-id img { width: 96px; height: 96px; border-radius: 50%; background: var(--acc-soft); flex: none; }
+.nc-id .nc-name { margin-top: 0; }

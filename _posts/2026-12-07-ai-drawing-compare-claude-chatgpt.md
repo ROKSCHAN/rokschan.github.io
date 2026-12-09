@@ -6,6 +6,7 @@ tags: [AI그림, ChatGPT, Claude, 마스코트, 이미지생성, 먼지랩]
 description: "AI 그림 비교를 해 봤어요. 우리 집 고양이 먼지를 Claude와 ChatGPT에게 각각 그려 달라고 했더니 결과가 확 달랐어요. 그림은 누가 잘 그렸는지, 뒷작업은 누가 잘했는지, 이용 조건까지 솔직하게 정리했어요."
 cover: /assets/images/ai-drawing-compare/gpt-chic.webp
 image: /assets/images/ai-drawing-compare/gpt-chic.webp
+shorts: X91kcCs1Hm8
 ---
 
 **AI 그림 비교**를 해 봤어요. 우리 집 고양이 먼지를 블로그 마스코트로 만들려고 Claude와 ChatGPT에게 각각 그려 달라고 했어요. 결론부터 말하면 **그림 자체는 ChatGPT가 훨씬 나았고, 그 그림을 아이콘·배너·영상 카드로 다듬는 뒷작업은 Claude가 맡았어요.** 그래서 지금은 둘을 나눠서 쓰고 있어요. 이 글은 Claude와 함께 정리했어요.

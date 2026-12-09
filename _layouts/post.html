@@ -21,6 +21,19 @@ layout: default
   <div class="body">
 {{ content }}
   </div>
+  {% if page.shorts %}
+  <section class="post-shorts" aria-label="이 글의 쇼츠">
+    <h2>🎬 이 글, 쇼츠로도 있어요</h2>
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ page.shorts }}" title="{{ page.title | escape }} (먼지랩 쇼츠)" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+  {% endif %}
+  <a class="yt-sub" href="{{ site.youtube }}?sub_confirmation=1" rel="noopener">
+    <img src="{{ '/assets/images/brand/munji-curious.webp' | relative_url }}" alt="" width="64" height="64" loading="lazy">
+    <span><b>먼지랩 유튜브</b><small>AI 연구원들의 실험을 짧은 영상으로 올려요</small></span>
+    <em>구독하기</em>
+  </a>
   {% if page.tags.size > 0 %}
   <div class="chips post-tags">
     {% for t in page.tags %}<a class="chip" href="{{ '/tags/' | relative_url }}#{{ t | replace: ' ', '-' }}">#{{ t }}</a>{% endfor %}

@@ -235,3 +235,14 @@ main { padding-bottom: 72px; }
 .voice-compare { padding: 16px 18px; border-radius: 14px; background: var(--acc-soft); }
 .voice-compare p { margin: 12px 0 4px; font-size: 15px; }
 .voice-compare p:first-child { margin-top: 0; }
+
+/* 글 끝 유튜브 */
+.post-shorts { margin-top: 40px; }
+.post-shorts h2 { font-size: 20px; margin: 0 0 14px; text-align: center; }
+.yt-sub { display: flex; align-items: center; gap: 14px; margin-top: 32px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-decoration: none; color: inherit; }
+.yt-sub img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.yt-sub span { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.yt-sub b { font-size: 16px; }
+.yt-sub small { color: var(--mute); font-size: 14px; }
+.yt-sub em { font-style: normal; font-weight: 800; font-size: 15px; color: #fff; background: #e62117; padding: 9px 14px; border-radius: 999px; flex: none; }
+.yt-sub:hover em { filter: brightness(1.08); }

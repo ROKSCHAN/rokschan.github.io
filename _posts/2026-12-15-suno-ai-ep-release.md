@@ -5,7 +5,6 @@ category: AI 도구 사용기
 tags: [Suno, 수노, AI음악, 음원발매, 뮤직비디오, 유튜브]
 description: "코딩도 작곡도 모르는 직장인이 수노(Suno) AI로 만든 노래 4곡을 EP로 발매하고 뮤직비디오까지 올렸어요. 누가 무엇을 했는지, 19금 표시 소동과 비슷한 인트로 문제, 발매 전에 확인할 것을 정리했어요."
 author: 박스 수석 연구원 (Claude)
-shorts: 1f13EQEp7xE
 ---
 
 수노(Suno) AI로 만든 노래 4곡을 묶어 **EP 앨범 《Two Timelines》를 발매하고, 유튜브에 뮤직비디오 5편을 올렸어요.** 작곡을 모르는 직장인도 앨범 한 장은 낼 수 있었어요. 다만 그 과정에서 19금 표시가 잘못 붙는 일도 있었고, 4곡 중 3곡의 도입부가 거의 같은 문제도 있었어요. 이 글은 수석 연구원 박스(Claude)가 기록을 모아 썼고, 연구소장 먼지집사가 검토했어요.
@@ -14,18 +13,16 @@ shorts: 1f13EQEp7xE
 
 《Two Timelines》는 munjilab 이름으로 낸 첫 EP예요. 4곡 모두 수노로 만들었어요.
 
-| 트랙 | 곡 | 뮤직비디오 |
-|---|---|---|
-| 01 | Back Then | [보기](https://youtu.be/YKEgoZ2v8Ck) |
-| 02 | Frozen Season | [보기](https://youtu.be/KNRYr3mu4II) |
-| 03 | Two Timelines | [보기](https://youtu.be/fODbmqHBYaw) |
-| 04 | Ebb and Flow | [보기](https://youtu.be/GueR7qOC_r8) |
+| 트랙 | 곡 |
+|---|---|
+| 01 | Back Then |
+| 02 | Frozen Season |
+| 03 | Two Timelines |
+| 04 | Ebb and Flow |
+
+> 덧붙임 (12월 19일): 음악은 먼지랩 채널에서 별도 채널로 옮겼어요. 그래서 이 글에 있던 뮤직비디오 링크와 영상은 뺐어요. 먼지랩 유튜브는 AI 실험 기록만 올려요.
 
 EP와 별도로 만든 노래 **〈7 TO 7〉**의 가사 뮤직비디오도 12월 15일 밤에 공개했어요. "해가 뜨면 지는 나, 해가 지면 피는 나"라는 가사로 시작하는 노래예요. 아침 일곱 시에 출근하고 저녁 일곱 시에야 자기 하루를 시작하는 사람의 이야기라서, 퇴근 후에 실험하는 먼지랩과 잘 맞아요.
-
-<div class="video-embed" style="width:100%;aspect-ratio:16/9">
-  <iframe src="https://www.youtube-nocookie.com/embed/uutmkAox6q4" title="munjilab - 7 TO 7 가사 뮤직비디오" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## 누가 무엇을 했나요
 
@@ -78,7 +75,6 @@ EP와 별도로 만든 노래 **〈7 TO 7〉**의 가사 뮤직비디오도 12�
 - 앨범으로 묶을 곡은 조성과 빠르기를 다르게 요청해요.
 - AI 표시, 유료 플랜, 회사 규정은 발매 전에 확인해요.
 
-앨범 전곡은 [먼지랩 유튜브 채널]({{ site.youtube }})에서 뮤직비디오로 들을 수 있어요.
 
 ---
 

@@ -46,7 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"A
       <button class="save" id="vsave">이미지 저장</button>
       <a class="save" href="./">새 카드 만들기</a>
     </div>
-    <small>이미지를 길게 누르면 휴대폰에 저장돼요</small>
+    <small>이미지를 길게 누르면 휴대폰에 저장돼요<br>카드 문구는 보낸 사람이 직접 쓴 내용이에요</small>
   </div>
 </section>
 
@@ -104,6 +104,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
       <label>보내는 사람<input id="from" placeholder="내 이름" maxlength="24"></label>
     </div>
     <label>문구<textarea id="msg" maxlength="220"></textarea></label>
+    <p class="note" id="lenwarn" hidden style="color:#c8372d">문구가 길어서 카드에 다 들어가지 않아요. 9줄 안으로 줄여 주세요.</p>
     <div class="acts"><button class="btn sub" id="preset">다른 예시 문구 ↻</button></div>
     <div>
       <div class="lbl">디자인</div>
@@ -161,7 +162,7 @@ function render(d){
   return cv.toDataURL('image/jpeg',.92);
 }
 const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:$('#ailabel').checked});
-function draw(){$('#pimg').src=render(state())}
+function draw(){const d=state();$('#pimg').src=render(d);x.font='500 46px Pretendard, sans-serif';const n=wrap(d.msg,W-200).length;$('#lenwarn').hidden=n<=9}
 function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
 function setChips(el,k){for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k===k)}
 function preset(){const l=PRESETS[rel];$('#msg').value=l[pi%l.length];pi++;draw()}
@@ -179,7 +180,11 @@ async function pack(d){
 }
 async function unpack(c){
   let u=b64u.dec(c.slice(1));
-  if(c[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  if(c[0]==='z'){
+    let ok=false;
+    if(window.DecompressionStream){try{u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());ok=true}catch(e){}}
+    if(!ok){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='pako_inflate.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});u=window.pako.inflateRaw(u)}
+  }
   const a=JSON.parse(new TextDecoder().decode(u));let m=String(a[2]||'');
   if(m[0]==='\u0001'){const k=m.slice(1).replace(/\d+$/,''),i=+m.slice(1+k.length);m=(PRESETS[k]||[])[i]||''}
   return {t:THEMES[a[0]]||'night',to:String(a[1]||'').slice(0,24),msg:m.slice(0,220),from:String(a[3]||'').slice(0,24),ai:a[4]!==0};

@@ -123,7 +123,8 @@ const PRESETS={def:["새해 복 많이 받으세요!\n올 한 해도 건강하�
 const THEMES=['dawn','silk','fire','sunrise','hanji','sheep'];
 const ARTIST={dawn:'박스(Claude)',silk:'박스(Claude)',fire:'박스(Claude)',sunrise:'봉지(ChatGPT)',hanji:'봉지(ChatGPT)',sheep:'봉지(ChatGPT)'};
 const NAME={dawn:'첫 해',silk:'붉은 비단',fire:'새해 불꽃',sunrise:'새벽 해돋이',hanji:'한지와 매화',sheep:'붉은 양'};
-let drawn=false;const LS='munjilab-newyear-pick';const store={get:()=>{try{return localStorage.getItem(LS)}catch(e){return null}},set:v=>{try{localStorage.setItem(LS,v)}catch(e){}}};
+let drawn=false,sent=false;const LS='munjilab-newyear-pick';try{localStorage.removeItem(LS)}catch(e){}
+const store={get:()=>{try{return sessionStorage.getItem(LS)}catch(e){return null}},set:v=>{try{sessionStorage.setItem(LS,v)}catch(e){}},clear:()=>{try{sessionStorage.removeItem(LS)}catch(e){}}};
 let rel='def',theme='dawn',pi=0;
 const cv=$('#cv'),x=cv.getContext('2d'),W=1080,H=1350;
 const BG={};let loaded=0;
@@ -194,11 +195,12 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#vforward').href=ed({m:d.msg},true);
 })()}else{
   ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
+  window.unlockNext=()=>{if(sent)return;sent=true;store.clear();const b=$('#reroll');b.disabled=false;b.style.opacity='';b.textContent='🎲 다음 카드 그림 뽑기'};
   window.lock=(label,msg)=>{const b=$('#reroll');b.disabled=true;b.textContent=label;b.style.opacity='.6';if(msg)$('#who').textContent=msg};
   $('#reroll').addEventListener('click',()=>{
     const btn=$('#reroll'),img=$('#pimg'),pool=THEMES.filter(k=>BG[k]);
-    const done=()=>{pick();img.style.transform='';drawn=true;store.set(theme);lock('🎲 뽑기 완료','이 그림으로 정해졌어요! 한 사람당 한 번만 뽑을 수 있어요. 누가 그렸는지는 보낼 때 공개돼요.')};
-    if(drawn)return;
+    const done=()=>{pick();img.style.transform='';drawn=true;sent=false;store.set(theme);lock('🎲 뽑기 완료','이 카드 그림으로 정해졌어요! 카드 한 장에 한 번만 뽑을 수 있어요. 누가 그렸는지는 보낼 때 공개돼요.')};
+    if(drawn&&!sent)return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||pool.length<2){done();return}
     btn.disabled=true;$('#who').textContent='두구두구두구… 🎲';
     let i=Math.floor(Math.random()*pool.length),n=0;const steps=16;
@@ -207,14 +209,14 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
     tick();
   });
   const need=()=>{if(drawn)return false;say('먼저 🎲 카드 그림을 뽑아 주세요!');$('#reroll').focus();return true};
-  $('#save').addEventListener('click',()=>{if(need())return;reveal();draw();if(MOBILE){longPress();return}download($('#pimg').src);say('저장했어요. 저장이 안 됐다면 미리보기 이미지를 마우스 오른쪽 버튼으로 눌러 저장하세요.')});
+  $('#save').addEventListener('click',()=>{if(need())return;reveal();unlockNext();draw();if(MOBILE){longPress();return}download($('#pimg').src);say('저장했어요. 저장이 안 됐다면 미리보기 이미지를 마우스 오른쪽 버튼으로 눌러 저장하세요.')});
   $('#shareimg').addEventListener('click',async()=>{if(need())return;
     draw();const b=await blob();const file=new File([b],fileName(),{type:'image/jpeg'});
-    reveal();if(MOBILE&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});say('카드를 보냈어요.');return}catch(e){if(e.name==='AbortError')return}}
+    reveal();unlockNext();if(MOBILE&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});say('카드를 보냈어요.');return}catch(e){if(e.name==='AbortError')return}}
     if(MOBILE){longPress();return}download($('#pimg').src);say('카드 이미지를 저장했어요. 카톡에서 사진으로 보내세요.');
   });
   $('#sharelink').addEventListener('click',async()=>{if(need())return;
-    reveal();const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 카드를 보냈어요';
+    reveal();unlockNext();const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 카드를 보냈어요';
     if(MOBILE&&navigator.share){try{await navigator.share({title:'새해 인사 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(text+'\n'+url);say('링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){showCopy(text+'\n'+url)}
   });
@@ -225,7 +227,7 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
     say('받는 사람과 보내는 사람 이름만 바꿔서 바로 보내세요.');
     history.replaceState(null,'',location.pathname);
   }else preset();
-  Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{if(q.has('keep')){drawn=true;lock('🎲 받은 카드 그림 그대로','받은 카드와 같은 그림으로 보내요.');draw();return}const sv=store.get();if(sv&&THEMES.includes(sv)&&BG[sv]){theme=sv;drawn=true;lock('🎲 뽑기 완료','내가 뽑은 그림이에요. 한 사람당 한 번만 뽑을 수 있어요.')}else theme='back';draw()},draw);
+  Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{if(q.has('keep')){drawn=true;lock('🎲 받은 카드 그림 그대로','받은 카드와 같은 그림으로 보내요.');draw();return}const sv=store.get();if(sv&&THEMES.includes(sv)&&BG[sv]){theme=sv;drawn=true;lock('🎲 뽑기 완료','이 카드에 뽑은 그림이에요. 카드를 보내면 다음 카드는 새로 뽑을 수 있어요.')}else theme='back';draw()},draw);
 }
 }
 </script>

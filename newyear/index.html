@@ -128,7 +128,7 @@ const ready=Promise.all(THEMES.map(k=>new Promise(r=>{const im=new Image();im.on
 function wrap(t,maxW){const out=[];for(const para of String(t).split('\n')){let line='';for(const ch of para){const tt=line+ch;if(x.measureText(tt).width>maxW&&line){out.push(line);line=ch}else line=tt}out.push(line)}return out}
 function render(d){
   const T={dawn:{ink:'#fbf7ef',sub:'#f6c27a',sc:'10,16,48'},silk:{ink:'#fff6e6',sub:'#f0cf7d',sc:'110,18,20'},fire:{ink:'#fbf7ef',sub:'#ffcf7a',sc:'12,13,36'},sunrise:{ink:'#fbf7ef',sub:'#f6c27a',sc:'12,18,40'},hanji:{ink:'#2a241d',sub:'#b8372d',sc:'255,250,240'},sheep:{ink:'#2a241d',sub:'#b8372d',sc:'255,248,236'}}[d.t]||{};
-  x.fillStyle='#13233d';x.fillRect(0,0,W,H);
+  x.fillStyle=['hanji','sheep'].includes(d.t)?'#f3ead8':'#13233d';x.fillRect(0,0,W,H);
   const im=BG[d.t];if(im){const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
   const g=x.createLinearGradient(0,0,0,H*.62);g.addColorStop(0,`rgba(${T.sc},.5)`);g.addColorStop(1,`rgba(${T.sc},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.62);
   x.textBaseline='top';x.fillStyle=T.sub;x.font='700 66px Pretendard, sans-serif';x.fillText('Happy New Year 2027',90,120);
@@ -180,9 +180,9 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#vwho').textContent='이 그림은 '+ARTIST[d.t]+'가 그렸어요 · 새해 카드 그림 대결 중 🥊';
   Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{$('#vimg').src=render(d)},()=>{$('#vimg').src=render(d)});
   $('#vsave').addEventListener('click',()=>download($('#vimg').src));
-  const ed=(o)=>{const p=new URLSearchParams();p.set('e','1');p.set('t',d.t);for(const k in o)if(o[k])p.set(k,o[k]);return './?'+p.toString()};
-  $('#vreply').href=ed({to:d.from?d.from+'에게':'',f:d.to.replace(/(께|에게|님께)$/,'')});
-  $('#vforward').href=ed({m:d.msg});
+  const ed=(o,keep)=>{const p=new URLSearchParams();p.set('e','1');if(keep)p.set('t',d.t);for(const k in o)if(o[k])p.set(k,o[k]);return './?'+p.toString()};
+  $('#vreply').href=ed({to:d.from?d.from+(/님$/.test(d.from)?'께':'에게'):'',f:d.to.replace(/(께|에게|님께)$/,'')});
+  $('#vforward').href=ed({m:d.msg},true);
 })()}else{
   ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
   $('#save').addEventListener('click',()=>{reveal();draw();download($('#pimg').src);say('저장이 안 되면 미리보기 이미지를 길게 눌러 저장하세요.')});

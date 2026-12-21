@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>새해 인사 카드 만들기 | 먼지랩</title>
 <meta name="description" content="받는 사람과 문구만 넣으면 새해 인사 카드가 완성돼요. 이미지로 저장하거나 링크로 카톡·문자에 보내세요. 가입 없이 무료.">
-<meta property="og:title" content="새해 인사 카드가 도착했어요 🌅">
+<meta property="og:title" content="새해 인사 랜덤 카드가 도착했어요 🌅">
 <meta property="og:description" content="링크를 눌러 카드를 열어 보세요.">
 <meta property="og:image" content="https://munjilab.com/newyear/og.jpg">
 <meta property="og:type" content="website">
@@ -38,7 +38,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"A
 </style>
 <section class="view" id="view" hidden>
   <div class="inner">
-    <h1 id="vtitle">새해 인사 카드가 도착했어요 🌅</h1>
+    <h1 id="vtitle">새해 인사 랜덤 카드가 도착했어요 🌅</h1>
     <img id="vimg" alt="받은 새해 인사 카드">
     <div class="acts">
       <a class="make" id="vreply" href="./">답장 보내기</a>
@@ -186,7 +186,7 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#maker').hidden=true;$('#view').hidden=false;
   let d={t:THEMES.includes(q.get('t'))?q.get('t'):'dawn',to:(q.get('to')||'').slice(0,24),msg:(q.get('m')||'').slice(0,220),from:(q.get('f')||'').slice(0,24),ai:q.get('ai')!=='0'};
   if(q.has('c')){try{d=await unpack(q.get('c'))}catch(e){d={t:'dawn',to:'',msg:'카드를 여는 중에 문제가 생겼어요. 보낸 사람에게 다시 보내 달라고 해 주세요.',from:'',ai:true}}}
-  if(d.from)$('#vtitle').textContent=d.from+'님이 보낸 새해 인사 카드 🌅';
+  if(d.from)$('#vtitle').textContent=d.from+'님이 보낸 새해 인사 랜덤 카드 🌅';
   $('#vwho').textContent='이 그림은 '+ARTIST[d.t]+'가 그렸어요 · 새해 카드 그림 대결 중 🥊';
   Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{$('#vimg').src=render(d)},()=>{$('#vimg').src=render(d)});
   $('#vsave').addEventListener('click',()=>{if(MOBILE){$('#vimg').scrollIntoView({behavior:'smooth',block:'center'});$('#vsave').textContent='위 카드를 길게 눌러 저장하세요';return}download($('#vimg').src)});
@@ -216,8 +216,8 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
     if(MOBILE){longPress();return}download($('#pimg').src);say('카드 이미지를 저장했어요. 카톡에서 사진으로 보내세요.');
   });
   $('#sharelink').addEventListener('click',async()=>{if(need())return;
-    reveal();unlockNext();const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 카드를 보냈어요';
-    if(MOBILE&&navigator.share){try{await navigator.share({title:'새해 인사 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
+    reveal();unlockNext();const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 랜덤 카드를 보냈어요';
+    if(MOBILE&&navigator.share){try{await navigator.share({title:'새해 인사 랜덤 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(text+'\n'+url);say('링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){showCopy(text+'\n'+url)}
   });
   if(q.has('e')){

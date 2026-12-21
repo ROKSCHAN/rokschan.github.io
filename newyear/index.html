@@ -135,7 +135,7 @@ function render(d){
   x.fillStyle=T.ink;x.font='800 62px Pretendard, sans-serif';x.fillText(d.to||' ',90,224);
   x.font='500 46px Pretendard, sans-serif';const lines=wrap(d.msg||'',W-200).slice(0,9);lines.forEach((l,i)=>x.fillText(l,90,338+i*70));
   if(d.from){x.font='600 44px Pretendard, sans-serif';x.globalAlpha=.88;x.fillText('— '+d.from,90,Math.min(338+lines.length*70+40,H-560));x.globalAlpha=1}
-  if(d.ai){x.font='500 26px Pretendard, sans-serif';x.globalAlpha=.7;x.fillStyle=['hanji','sheep'].includes(d.t)?'#4a4036':'#fff';const t='그림: AI 생성';x.fillText(t,W-90-x.measureText(t).width,H-60);x.globalAlpha=1}
+  if(d.ai){x.font='500 26px Pretendard, sans-serif';const t='그림: AI 생성',tw=x.measureText(t).width;x.fillStyle='rgba(0,0,0,.38)';x.beginPath();x.roundRect?x.roundRect(W-90-tw-16,H-70,tw+32,44,22):x.rect(W-90-tw-16,H-70,tw+32,44);x.fill();x.fillStyle='rgba(255,255,255,.92)';x.fillText(t,W-90-tw,H-61)}
   return cv.toDataURL('image/jpeg',.92);
 }
 const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:true});

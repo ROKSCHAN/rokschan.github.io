@@ -90,16 +90,16 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 
 <main class="wrap grid">
   <section class="panel" aria-label="카드 내용">
+    <div>
+      <button class="btn" id="reroll" style="width:100%;font-size:19px;min-height:58px;background:#e0a33a;color:#2a1a08;box-shadow:0 6px 18px rgba(224,163,58,.35)">🎲 카드 그림 뽑기</button>
+      <p class="note" id="who" style="margin-top:8px;text-align:center">박스(Claude)와 봉지(ChatGPT)가 그린 6장 중에서 무작위로 뽑아요. 누가 그렸는지는 보낼 때 공개돼요.</p>
+    </div>
     <div class="row2">
       <label>받는 이<input id="to" placeholder="예: 팀원 여러분" maxlength="24"></label>
       <label>보내는 이<input id="from" placeholder="내 이름" maxlength="24"></label>
     </div>
     <label>문구<textarea id="msg" maxlength="220"></textarea></label>
     <p class="note" id="lenwarn" hidden style="color:#b8372d">문구가 길어서 카드에 다 들어가지 않아요. 9줄 안으로 줄여 주세요.</p>
-    <div>
-      <div class="acts"><button class="btn sub" id="reroll" style="font-size:17px">🎲 카드 그림 뽑기</button></div>
-      <p class="note" id="who" style="margin-top:8px">박스(Claude)와 봉지(ChatGPT)가 그린 6장 중에서 무작위로 뽑아요. 누가 그렸는지는 보낼 때 공개돼요.</p>
-    </div>
     <div class="acts">
       <button class="btn kakao" id="sharelink">링크로 보내기</button>
       <button class="btn main" id="shareimg">이미지로 보내기</button>

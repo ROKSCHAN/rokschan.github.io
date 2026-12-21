@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 인사 카드 만들기 | 먼지랩</title>
+<meta name="description" content="받는 사람과 문구만 넣으면 새해 인사 카드가 완성돼요. 이미지로 저장하거나 링크로 카톡·문자에 보내세요. 가입 없이 무료.">
+<meta property="og:title" content="새해 인사 카드가 도착했어요 🌅">
+<meta property="og:description" content="링크를 눌러 카드를 열어 보세요.">
+<meta property="og:image" content="https://munjilab.com/newyear/og.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e8,#16130f);--card:light-dark(#fffdf8,#221e18);--ink:light-dark(#221d17,#f2ece2);--mute:light-dark(#6e655a,#a89e90);--line:light-dark(#e3d8c6,#3a3329);--red:#b8372d;--green:#2f6b4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- 받은 카드 보기 -->
+<style>
+.view{min-height:100vh;display:grid;place-items:center;padding:24px 16px 40px;background:#14182c;color:#f4f1ea}
+.view .inner{width:min(460px,100%);display:grid;gap:18px;justify-items:center}
+.view h1{margin:0;font-size:22px;font-weight:600;opacity:.9;text-align:center}
+.view img{width:100%;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:translateY(30px) scale(.92);opacity:0}}
+.view .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.view a,.view button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.view .make{background:#b8372d;color:#fff}
+.view .save{background:rgba(255,255,255,.12);color:#fff}
+.view small{opacity:.6;font-size:12px;text-align:center}
+</style>
+<section class="view" id="view" hidden>
+  <div class="inner">
+    <h1 id="vtitle">새해 인사 카드가 도착했어요 🌅</h1>
+    <img id="vimg" alt="받은 새해 인사 카드">
+    <div class="acts">
+      <a class="make" id="vreply" href="./">답장 보내기</a>
+      <a class="make" id="vforward" href="./" style="background:#2f6b4f">이 카드로 다른 사람에게</a>
+      <button class="save" id="vsave">이미지 저장</button>
+      <a class="save" href="./">새 카드 만들기</a>
+    </div>
+    <small>이미지를 길게 누르면 휴대폰에 저장돼요<br>카드 문구는 보낸 사람이 직접 쓴 내용이에요</small>
+  </div>
+</section>
+
+<!-- 카드 만들기 -->
+<div id="maker">
+<style>
+.head{background:var(--red);color:#fff;padding:22px 0 24px}
+.head h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.02em}
+.head p{margin:6px 0 0;opacity:.92}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px 18px 40px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.preview{order:-1;position:static!important}.preview img{max-width:420px;margin:0 auto}}
+.panel{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:inherit;font-size:16px;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:150px;resize:vertical;line-height:1.6}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #e0a33a;outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lbl{font-weight:600;font-size:15px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{font:inherit;font-weight:700;min-height:50px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer}
+.btn.main{background:var(--red);color:#fff}
+.btn.kakao{background:#fee500;color:#191919}
+.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.tg{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.tg input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.status{font-size:14px;color:var(--green);min-height:1.4em}
+.note{font-size:13px;color:var(--mute);margin:0}
+.preview{position:sticky;top:16px;align-self:start}
+.preview img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--mute)}
+.foot a{color:inherit}
+</style>
+<header class="head"><div class="wrap">
+  <h1>새해 인사 카드 만들기</h1>
+  <p>받는 사람과 문구만 넣으면 끝. 이미지로 저장하거나 링크로 카톡·문자에 보내세요.</p>
+</div></header>
+
+<main class="wrap grid">
+  <section class="panel" aria-label="카드 내용">
+    <div>
+      <div class="lbl">누구에게 보내나요?</div>
+      <div class="chips" id="rel">
+        <button data-k="team" aria-pressed="true">회사 동료</button>
+        <button data-k="boss" aria-pressed="false">상사·선배</button>
+        <button data-k="friend" aria-pressed="false">친구</button>
+        <button data-k="family" aria-pressed="false">가족</button>
+        <button data-k="love" aria-pressed="false">연인</button>
+      </div>
+    </div>
+    <div class="row2">
+      <label>받는 사람<input id="to" value="팀원 여러분" maxlength="24"></label>
+      <label>보내는 사람<input id="from" placeholder="내 이름" maxlength="24"></label>
+    </div>
+    <label>문구<textarea id="msg" maxlength="220"></textarea></label>
+    <p class="note" id="lenwarn" hidden style="color:#b8372d">문구가 길어서 카드에 다 들어가지 않아요. 9줄 안으로 줄여 주세요.</p>
+    <div class="acts"><button class="btn sub" id="preset">다른 예시 문구 ↻</button></div>
+    <div>
+      <div class="lbl">디자인</div>
+      <div class="chips" id="theme">
+        <button data-k="sunrise" aria-pressed="true">새벽 해돋이</button>
+        <button data-k="hanji" aria-pressed="false">한지와 매화</button>
+        <button data-k="sheep" aria-pressed="false">붉은 양</button>
+      </div>
+    </div>
+    <label class="tg"><input type="checkbox" id="ailabel" checked> 카드에 'AI 그림' 표시 넣기</label>
+    <div class="acts">
+      <button class="btn kakao" id="sharelink">링크로 보내기</button>
+      <button class="btn main" id="shareimg">이미지로 보내기</button>
+      <button class="btn sub" id="save">이미지 저장</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <p class="note"><b>링크로 보내기</b>: 받는 사람이 링크를 누르면 카드가 열려요. 링크 주소에 이 사이트 이름(munjilab.com)이 보여요.<br><b>이미지로 보내기</b>: 카드 그림만 보내요. 사이트 이름이 드러나지 않아요. 휴대폰에서는 공유 창에서 카카오톡을 고르면 돼요.</p>
+  </section>
+  <section class="preview" aria-label="미리보기">
+    <img id="pimg" alt="카드 미리보기 (길게 눌러 저장)">
+    <canvas id="cv" width="1080" height="1350" hidden></canvas>
+  </section>
+</main>
+<footer class="wrap foot">먼지랩에서 만든 카드 도구예요. 도구는 수석 연구원 박스(Claude), 배경 그림은 연구원 봉지(ChatGPT)가 AI로 만들었어요. 입력한 내용은 어디에도 저장되지 않아요. · <a href="/">먼지랩 블로그</a></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const PRESETS={
+  team:["새해 복 많이 받으세요!\n올해도 같이 일할 수 있어서 든든해요.\n2027년도 잘 부탁드려요.","지난 한 해 정말 수고 많으셨어요.\n새해에는 덜 바쁘고 더 웃는 날이 많기를!\n새해 복 많이 받으세요.","새해에는 바라는 일 모두 이루시길 바라요.\n올해도 옆자리에서 힘이 되어 드릴게요.\n새해 복 많이 받으세요!"],
+  boss:["새해 복 많이 받으십시오.\n지난 한 해 이끌어 주셔서 감사했습니다.\n올해도 잘 부탁드립니다.","새해에는 건강과 행복이 늘 함께하시길 바랍니다.\n올 한 해도 많이 배우겠습니다.\n새해 복 많이 받으세요."],
+  friend:["새해 복 많이 받아!\n올해도 자주 보고 많이 웃자.\n2027년도 잘 부탁해 🎉","작년에 고생 많았다!\n올해는 하고 싶은 거 다 하자.\n새해 복 많이 받아!"],
+  family:["새해 복 많이 받으세요.\n올 한 해도 건강하고 웃는 일만 가득하길.\n늘 고맙고 사랑해요.","새해에는 우리 가족 모두 건강하기를.\n자주 못 봐도 마음은 늘 곁에 있어요.\n새해 복 많이 받으세요!"],
+  love:["새해 첫날도 너랑 함께라 좋아.\n올해도 지금처럼 같이 웃자.\n새해 복 많이 받아, 사랑해.","올해 가장 기대되는 건\n너랑 보낼 하루하루야.\n새해 복 많이 받아."]
+};
+const DEF_TO={team:"팀원 여러분",boss:"팀장님께",friend:"친구야",family:"사랑하는 가족에게",love:"나의 너에게"};
+const THEMES=['sunrise','hanji','sheep'];
+let rel='team',theme='sunrise',pi=0;
+const cv=$('#cv'),x=cv.getContext('2d'),W=1080,H=1350;
+const BG={};let loaded=0;
+const ready=Promise.all(THEMES.map(k=>new Promise(r=>{const im=new Image();im.onload=()=>{BG[k]=im;r()};im.onerror=r;im.src='bg-'+k+'.jpg'})));
+
+function wrap(t,maxW){const out=[];for(const para of String(t).split('\n')){let line='';for(const ch of para){const tt=line+ch;if(x.measureText(tt).width>maxW&&line){out.push(line);line=ch}else line=tt}out.push(line)}return out}
+function render(d){
+  const T={sunrise:{ink:'#fbf7ef',sub:'#f6c27a',sc:'12,18,40'},hanji:{ink:'#2a241d',sub:'#b8372d',sc:'255,250,240'},sheep:{ink:'#2a241d',sub:'#b8372d',sc:'255,248,236'}}[d.t]||{};
+  x.fillStyle='#13233d';x.fillRect(0,0,W,H);
+  const im=BG[d.t];if(im){const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+  const g=x.createLinearGradient(0,0,0,H*.62);g.addColorStop(0,`rgba(${T.sc},.5)`);g.addColorStop(1,`rgba(${T.sc},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.62);
+  x.textBaseline='top';x.fillStyle=T.sub;x.font='700 66px Pretendard, sans-serif';x.fillText('Happy New Year 2027',90,120);
+  x.fillStyle=T.ink;x.font='800 62px Pretendard, sans-serif';x.fillText(d.to||' ',90,224);
+  x.font='500 46px Pretendard, sans-serif';const lines=wrap(d.msg||'',W-200).slice(0,9);lines.forEach((l,i)=>x.fillText(l,90,338+i*70));
+  if(d.from){x.font='600 44px Pretendard, sans-serif';x.globalAlpha=.88;x.fillText('— '+d.from,90,Math.min(338+lines.length*70+40,H-560));x.globalAlpha=1}
+  if(d.ai){x.font='500 26px Pretendard, sans-serif';x.globalAlpha=.7;x.fillStyle=d.t==='sunrise'?'#fff':'#4a4036';const t='그림: AI 생성';x.fillText(t,W-90-x.measureText(t).width,H-60);x.globalAlpha=1}
+  return cv.toDataURL('image/jpeg',.92);
+}
+const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:$('#ailabel').checked});
+function draw(){const d=state();$('#pimg').src=render(d);x.font='500 46px Pretendard, sans-serif';const n=wrap(d.msg,W-200).length;$('#lenwarn').hidden=n<=9}
+function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
+function setChips(el,k){for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k===k)}
+function preset(){const l=PRESETS[rel];$('#msg').value=l[pi%l.length];pi++;draw()}
+const say=t=>$('#status').textContent=t;
+function fileName(){return 'newyear-card.jpg'}
+function download(dataUrl){const a=document.createElement('a');a.href=dataUrl;a.download=fileName();document.body.appendChild(a);a.click();a.remove()}
+
+
+const b64u={enc:u8=>btoa(String.fromCharCode(...u8)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+async function pack(d){
+  let m=d.msg;for(const k in PRESETS){const i=PRESETS[k].indexOf(m);if(i>=0){m='\u0001'+k+i;break}}
+  const raw=new TextEncoder().encode(JSON.stringify([THEMES.indexOf(d.t),d.to,m,d.from,d.ai?1:0]));
+  if(window.CompressionStream){try{const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());if(z.length<raw.length)return 'z'+b64u.enc(z)}catch(e){}}
+  return 'r'+b64u.enc(raw);
+}
+async function unpack(c){
+  let u=b64u.dec(c.slice(1));
+  if(c[0]==='z'){
+    let ok=false;
+    if(window.DecompressionStream){try{u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());ok=true}catch(e){}}
+    if(!ok){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='pako_inflate.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});u=window.pako.inflateRaw(u)}
+  }
+  const a=JSON.parse(new TextDecoder().decode(u));let m=String(a[2]||'');
+  if(m[0]==='\u0001'){const k=m.slice(1).replace(/\d+$/,''),i=+m.slice(1+k.length);m=(PRESETS[k]||[])[i]||''}
+  return {t:THEMES[a[0]]||'sunrise',to:String(a[1]||'').slice(0,24),msg:m.slice(0,220),from:String(a[3]||'').slice(0,24),ai:a[4]!==0};
+}
+async function linkFor(d){return location.origin+location.pathname+'?c='+(await pack(d))}
+
+// viewer mode
+const q=new URLSearchParams(location.search);
+if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
+  $('#maker').hidden=true;$('#view').hidden=false;
+  let d={t:THEMES.includes(q.get('t'))?q.get('t'):'sunrise',to:(q.get('to')||'').slice(0,24),msg:(q.get('m')||'').slice(0,220),from:(q.get('f')||'').slice(0,24),ai:q.get('ai')!=='0'};
+  if(q.has('c')){try{d=await unpack(q.get('c'))}catch(e){d={t:'sunrise',to:'',msg:'카드를 여는 중에 문제가 생겼어요. 보낸 사람에게 다시 보내 달라고 해 주세요.',from:'',ai:true}}}
+  if(d.from)$('#vtitle').textContent=d.from+'님이 보낸 새해 인사 카드 🌅';
+  Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{$('#vimg').src=render(d)},()=>{$('#vimg').src=render(d)});
+  $('#vsave').addEventListener('click',()=>download($('#vimg').src));
+  const ed=(o)=>{const p=new URLSearchParams();p.set('e','1');p.set('t',d.t);for(const k in o)if(o[k])p.set(k,o[k]);return './?'+p.toString()};
+  $('#vreply').href=ed({to:d.from?d.from+'에게':'',f:d.to.replace(/(께|에게|님께)$/,'')});
+  $('#vforward').href=ed({m:d.msg});
+})()}else{
+  $('#rel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rel=b.dataset.k;setChips($('#rel'),rel);if(Object.values(DEF_TO).includes($('#to').value)||!$('#to').value)$('#to').value=DEF_TO[rel];pi=0;preset()});
+  $('#theme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;setChips($('#theme'),theme);draw()});
+  ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
+  $('#ailabel').addEventListener('change',draw);
+  $('#preset').addEventListener('click',preset);
+  $('#save').addEventListener('click',()=>{draw();download($('#pimg').src);say('저장이 안 되면 미리보기 이미지를 길게 눌러 저장하세요.')});
+  $('#shareimg').addEventListener('click',async()=>{
+    draw();const b=await blob();const file=new File([b],fileName(),{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});say('카드를 보냈어요.');return}catch(e){if(e.name==='AbortError')return}}
+    download($('#pimg').src);say('이 브라우저는 바로 공유가 안 돼서 이미지를 저장했어요. 카톡에서 사진으로 보내세요.');
+  });
+  $('#sharelink').addEventListener('click',async()=>{
+    const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 카드를 보냈어요';
+    if(navigator.share){try{await navigator.share({title:'새해 인사 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(text+'\n'+url);say('링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){prompt('이 링크를 복사해서 보내세요',url)}
+  });
+  if(q.has('e')){
+    const t=q.get('t');if(THEMES.includes(t)){theme=t;setChips($('#theme'),theme)}
+    $('#to').value=(q.get('to')||'').slice(0,24);$('#from').value=(q.get('f')||'').slice(0,24);
+    if(q.get('m'))$('#msg').value=q.get('m').slice(0,220);else preset();
+    say('받는 사람과 보내는 사람 이름만 바꿔서 바로 보내세요.');
+    history.replaceState(null,'',location.pathname);
+  }else preset();
+  Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(draw,draw);
+}
+}
+</script>
+</body>
+</html>

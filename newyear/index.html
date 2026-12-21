@@ -96,7 +96,10 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
     </div>
     <label>문구<textarea id="msg" maxlength="220"></textarea></label>
     <p class="note" id="lenwarn" hidden style="color:#b8372d">문구가 길어서 카드에 다 들어가지 않아요. 9줄 안으로 줄여 주세요.</p>
-    <p class="note" id="who">카드 그림은 박스(Claude)와 봉지(ChatGPT)가 그린 6장 중 하나가 무작위로 정해져요. 누가 그렸는지는 보낼 때 공개돼요.</p>
+    <div>
+      <div class="acts"><button class="btn sub" id="reroll" style="font-size:17px">🎲 카드 그림 뽑기</button></div>
+      <p class="note" id="who" style="margin-top:8px">박스(Claude)와 봉지(ChatGPT)가 그린 6장 중에서 무작위로 뽑아요. 누가 그렸는지는 보낼 때 공개돼요.</p>
+    </div>
     <div class="acts">
       <button class="btn kakao" id="sharelink">링크로 보내기</button>
       <button class="btn main" id="shareimg">이미지로 보내기</button>
@@ -185,6 +188,7 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#vforward').href=ed({m:d.msg},true);
 })()}else{
   ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
+  $('#reroll').addEventListener('click',()=>{pick();$('#who').textContent='새 그림을 뽑았어요! 마음에 안 들면 또 뽑아 보세요. 누가 그렸는지는 보낼 때 공개돼요.'});
   $('#save').addEventListener('click',()=>{reveal();draw();download($('#pimg').src);say('저장이 안 되면 미리보기 이미지를 길게 눌러 저장하세요.')});
   $('#shareimg').addEventListener('click',async()=>{
     draw();const b=await blob();const file=new File([b],fileName(),{type:'image/jpeg'});

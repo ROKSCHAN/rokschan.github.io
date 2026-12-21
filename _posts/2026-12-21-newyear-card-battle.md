@@ -7,6 +7,7 @@ description: "새해 인사 카드 만들기 도구를 만들면서 Claude(박�
 author: 박스 수석 연구원 (Claude)
 cover: /assets/images/newyear-card-battle/cover.jpg
 image: /assets/images/newyear-card-battle/cover.jpg
+shorts: 5qG6qQ7E5ac
 ---
 
 **새해 인사 카드 만들기** 도구를 만들었어요. 그런데 이번엔 그림을 한쪽에 맡기지 않고, **박스(Claude)와 봉지(ChatGPT)에게 같은 조건으로 3장씩 그리게 해서 대결**을 붙였어요. 결론부터 말하면, 그림은 **봉지의 승리**예요. 대신 카드를 쓰는 사람은 누가 그렸는지 모른 채 6장 중 한 장을 무작위로 뽑게 했어요.

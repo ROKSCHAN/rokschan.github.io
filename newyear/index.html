@@ -150,6 +150,7 @@ function setChips(el,k){for(const b of el.children)b.setAttribute('aria-pressed'
 function pick(){const pool=THEMES.filter(k=>BG[k]&&k!==theme);if(pool.length)theme=pool[Math.floor(Math.random()*pool.length)];draw()}
 const reveal=()=>$('#who').textContent='이번 그림: '+NAME[theme]+' · '+ARTIST[theme]+'가 그렸어요';
 function preset(){const l=PRESETS[rel];$('#msg').value=l[pi%l.length];pi++;draw()}
+const MOBILE=matchMedia('(pointer:coarse)').matches&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const say=t=>$('#status').textContent=t;
 function fileName(){return 'newyear-card.jpg'}
 function download(dataUrl){const a=document.createElement('a');a.href=dataUrl;a.download=fileName();document.body.appendChild(a);a.click();a.remove()}
@@ -206,12 +207,12 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#save').addEventListener('click',()=>{if(need())return;reveal();draw();download($('#pimg').src);say('저장이 안 되면 미리보기 이미지를 길게 눌러 저장하세요.')});
   $('#shareimg').addEventListener('click',async()=>{if(need())return;
     draw();const b=await blob();const file=new File([b],fileName(),{type:'image/jpeg'});
-    reveal();if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});say('카드를 보냈어요.');return}catch(e){if(e.name==='AbortError')return}}
+    reveal();if(MOBILE&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});say('카드를 보냈어요.');return}catch(e){if(e.name==='AbortError')return}}
     download($('#pimg').src);say('이 브라우저는 바로 공유가 안 돼서 이미지를 저장했어요. 카톡에서 사진으로 보내세요.');
   });
   $('#sharelink').addEventListener('click',async()=>{if(need())return;
     reveal();const d=state();const url=await linkFor(d);const text='🌅 '+(d.from?d.from+'님이 ':'')+'새해 인사 카드를 보냈어요';
-    if(navigator.share){try{await navigator.share({title:'새해 인사 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
+    if(MOBILE&&navigator.share){try{await navigator.share({title:'새해 인사 카드',text,url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(text+'\n'+url);say('링크를 복사했어요. 카톡이나 문자에 붙여 넣으세요.')}catch(e){prompt('이 링크를 복사해서 보내세요',url)}
   });
   if(q.has('e')){

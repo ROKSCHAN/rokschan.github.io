@@ -108,8 +108,15 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
     <div class="acts"><button class="btn sub" id="preset">다른 예시 문구 ↻</button></div>
     <div>
       <div class="lbl">디자인</div>
+      <p class="note" style="margin:0 0 6px">박스(Claude)가 코드로 그린 그림</p>
       <div class="chips" id="theme">
-        <button data-k="sunrise" aria-pressed="true">새벽 해돋이</button>
+        <button data-k="dawn" aria-pressed="true">첫 해</button>
+        <button data-k="silk" aria-pressed="false">붉은 비단</button>
+        <button data-k="fire" aria-pressed="false">새해 불꽃</button>
+      </div>
+      <p class="note" style="margin:10px 0 6px" id="bongji-lbl" hidden>봉지(ChatGPT)가 그린 그림</p>
+      <div class="chips" id="theme2" hidden>
+        <button data-k="sunrise" aria-pressed="false">새벽 해돋이</button>
         <button data-k="hanji" aria-pressed="false">한지와 매화</button>
         <button data-k="sheep" aria-pressed="false">붉은 양</button>
       </div>
@@ -128,7 +135,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
     <canvas id="cv" width="1080" height="1350" hidden></canvas>
   </section>
 </main>
-<footer class="wrap foot">먼지랩에서 만든 카드 도구예요. 도구는 수석 연구원 박스(Claude), 배경 그림은 연구원 봉지(ChatGPT)가 AI로 만들었어요. 입력한 내용은 어디에도 저장되지 않아요. · <a href="/">먼지랩 블로그</a></footer>
+<footer class="wrap foot">먼지랩에서 만든 카드 도구예요. 도구와 배경 그림은 수석 연구원 박스(Claude)와 연구원 봉지(ChatGPT)가 AI로 만들었어요. 입력한 내용은 어디에도 저장되지 않아요. · <a href="/">먼지랩 블로그</a></footer>
 </div>
 
 <script>
@@ -142,15 +149,15 @@ const PRESETS={
   love:["새해 첫날도 너랑 함께라 좋아.\n올해도 지금처럼 같이 웃자.\n새해 복 많이 받아, 사랑해.","올해 가장 기대되는 건\n너랑 보낼 하루하루야.\n새해 복 많이 받아."]
 };
 const DEF_TO={team:"팀원 여러분",boss:"팀장님께",friend:"친구야",family:"사랑하는 가족에게",love:"나의 너에게"};
-const THEMES=['sunrise','hanji','sheep'];
-let rel='team',theme='sunrise',pi=0;
+const THEMES=['dawn','silk','fire','sunrise','hanji','sheep'];
+let rel='team',theme='dawn',pi=0;
 const cv=$('#cv'),x=cv.getContext('2d'),W=1080,H=1350;
 const BG={};let loaded=0;
 const ready=Promise.all(THEMES.map(k=>new Promise(r=>{const im=new Image();im.onload=()=>{BG[k]=im;r()};im.onerror=r;im.src='bg-'+k+'.jpg'})));
 
 function wrap(t,maxW){const out=[];for(const para of String(t).split('\n')){let line='';for(const ch of para){const tt=line+ch;if(x.measureText(tt).width>maxW&&line){out.push(line);line=ch}else line=tt}out.push(line)}return out}
 function render(d){
-  const T={sunrise:{ink:'#fbf7ef',sub:'#f6c27a',sc:'12,18,40'},hanji:{ink:'#2a241d',sub:'#b8372d',sc:'255,250,240'},sheep:{ink:'#2a241d',sub:'#b8372d',sc:'255,248,236'}}[d.t]||{};
+  const T={dawn:{ink:'#fbf7ef',sub:'#f6c27a',sc:'10,16,48'},silk:{ink:'#fff6e6',sub:'#f0cf7d',sc:'110,18,20'},fire:{ink:'#fbf7ef',sub:'#ffcf7a',sc:'12,13,36'},sunrise:{ink:'#fbf7ef',sub:'#f6c27a',sc:'12,18,40'},hanji:{ink:'#2a241d',sub:'#b8372d',sc:'255,250,240'},sheep:{ink:'#2a241d',sub:'#b8372d',sc:'255,248,236'}}[d.t]||{};
   x.fillStyle='#13233d';x.fillRect(0,0,W,H);
   const im=BG[d.t];if(im){const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
   const g=x.createLinearGradient(0,0,0,H*.62);g.addColorStop(0,`rgba(${T.sc},.5)`);g.addColorStop(1,`rgba(${T.sc},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.62);
@@ -158,13 +165,13 @@ function render(d){
   x.fillStyle=T.ink;x.font='800 62px Pretendard, sans-serif';x.fillText(d.to||' ',90,224);
   x.font='500 46px Pretendard, sans-serif';const lines=wrap(d.msg||'',W-200).slice(0,9);lines.forEach((l,i)=>x.fillText(l,90,338+i*70));
   if(d.from){x.font='600 44px Pretendard, sans-serif';x.globalAlpha=.88;x.fillText('— '+d.from,90,Math.min(338+lines.length*70+40,H-560));x.globalAlpha=1}
-  if(d.ai){x.font='500 26px Pretendard, sans-serif';x.globalAlpha=.7;x.fillStyle=d.t==='sunrise'?'#fff':'#4a4036';const t='그림: AI 생성';x.fillText(t,W-90-x.measureText(t).width,H-60);x.globalAlpha=1}
+  if(d.ai){x.font='500 26px Pretendard, sans-serif';x.globalAlpha=.7;x.fillStyle=['hanji','sheep'].includes(d.t)?'#4a4036':'#fff';const t='그림: AI 생성';x.fillText(t,W-90-x.measureText(t).width,H-60);x.globalAlpha=1}
   return cv.toDataURL('image/jpeg',.92);
 }
 const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:$('#ailabel').checked});
 function draw(){const d=state();$('#pimg').src=render(d);x.font='500 46px Pretendard, sans-serif';const n=wrap(d.msg,W-200).length;$('#lenwarn').hidden=n<=9}
 function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
-function setChips(el,k){for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k===k)}
+function setChips(el,k){for(const g of [$('#theme'),$('#theme2')])for(const b of g.children)b.setAttribute('aria-pressed',b.dataset.k===k)}
 function preset(){const l=PRESETS[rel];$('#msg').value=l[pi%l.length];pi++;draw()}
 const say=t=>$('#status').textContent=t;
 function fileName(){return 'newyear-card.jpg'}
@@ -187,7 +194,7 @@ async function unpack(c){
   }
   const a=JSON.parse(new TextDecoder().decode(u));let m=String(a[2]||'');
   if(m[0]==='\u0001'){const k=m.slice(1).replace(/\d+$/,''),i=+m.slice(1+k.length);m=(PRESETS[k]||[])[i]||''}
-  return {t:THEMES[a[0]]||'sunrise',to:String(a[1]||'').slice(0,24),msg:m.slice(0,220),from:String(a[3]||'').slice(0,24),ai:a[4]!==0};
+  return {t:THEMES[a[0]]||'dawn',to:String(a[1]||'').slice(0,24),msg:m.slice(0,220),from:String(a[3]||'').slice(0,24),ai:a[4]!==0};
 }
 async function linkFor(d){return location.origin+location.pathname+'?c='+(await pack(d))}
 
@@ -195,8 +202,8 @@ async function linkFor(d){return location.origin+location.pathname+'?c='+(await 
 const q=new URLSearchParams(location.search);
 if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#maker').hidden=true;$('#view').hidden=false;
-  let d={t:THEMES.includes(q.get('t'))?q.get('t'):'sunrise',to:(q.get('to')||'').slice(0,24),msg:(q.get('m')||'').slice(0,220),from:(q.get('f')||'').slice(0,24),ai:q.get('ai')!=='0'};
-  if(q.has('c')){try{d=await unpack(q.get('c'))}catch(e){d={t:'sunrise',to:'',msg:'카드를 여는 중에 문제가 생겼어요. 보낸 사람에게 다시 보내 달라고 해 주세요.',from:'',ai:true}}}
+  let d={t:THEMES.includes(q.get('t'))?q.get('t'):'dawn',to:(q.get('to')||'').slice(0,24),msg:(q.get('m')||'').slice(0,220),from:(q.get('f')||'').slice(0,24),ai:q.get('ai')!=='0'};
+  if(q.has('c')){try{d=await unpack(q.get('c'))}catch(e){d={t:'dawn',to:'',msg:'카드를 여는 중에 문제가 생겼어요. 보낸 사람에게 다시 보내 달라고 해 주세요.',from:'',ai:true}}}
   if(d.from)$('#vtitle').textContent=d.from+'님이 보낸 새해 인사 카드 🌅';
   Promise.all([ready,document.fonts?document.fonts.load('800 62px Pretendard'):0]).then(()=>{$('#vimg').src=render(d)},()=>{$('#vimg').src=render(d)});
   $('#vsave').addEventListener('click',()=>download($('#vimg').src));
@@ -205,7 +212,8 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#vforward').href=ed({m:d.msg});
 })()}else{
   $('#rel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rel=b.dataset.k;setChips($('#rel'),rel);if(Object.values(DEF_TO).includes($('#to').value)||!$('#to').value)$('#to').value=DEF_TO[rel];pi=0;preset()});
-  $('#theme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;setChips($('#theme'),theme);draw()});
+  for(const g of [$('#theme'),$('#theme2')])g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;theme=b.dataset.k;setChips(g,theme);draw()});
+  ready.then(()=>{if(['sunrise','hanji','sheep'].every(k=>BG[k])){$('#theme2').hidden=false;$('#bongji-lbl').hidden=false}});
   ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
   $('#ailabel').addEventListener('change',draw);
   $('#preset').addEventListener('click',preset);

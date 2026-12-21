@@ -90,28 +90,13 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 
 <main class="wrap grid">
   <section class="panel" aria-label="카드 내용">
-    <div>
-      <div class="lbl">누구에게 보내나요?</div>
-      <div class="chips" id="rel">
-        <button data-k="team" aria-pressed="true">회사 동료</button>
-        <button data-k="boss" aria-pressed="false">상사·선배</button>
-        <button data-k="friend" aria-pressed="false">친구</button>
-        <button data-k="family" aria-pressed="false">가족</button>
-        <button data-k="love" aria-pressed="false">연인</button>
-      </div>
-    </div>
     <div class="row2">
-      <label>받는 사람<input id="to" value="팀원 여러분" maxlength="24"></label>
-      <label>보내는 사람<input id="from" placeholder="내 이름" maxlength="24"></label>
+      <label>받는 이<input id="to" placeholder="예: 팀원 여러분" maxlength="24"></label>
+      <label>보내는 이<input id="from" placeholder="내 이름" maxlength="24"></label>
     </div>
     <label>문구<textarea id="msg" maxlength="220"></textarea></label>
     <p class="note" id="lenwarn" hidden style="color:#b8372d">문구가 길어서 카드에 다 들어가지 않아요. 9줄 안으로 줄여 주세요.</p>
-    <div class="acts"><button class="btn sub" id="preset">다른 예시 문구 ↻</button></div>
-    <div>
-      <div class="lbl">그림</div>
-      <div class="acts" style="align-items:center"><button class="btn sub" id="reroll">🎲 그림 다시 뽑기</button><span class="note" id="who">박스와 봉지가 그린 그림 중에서 무작위로 뽑아요. 누가 그렸는지는 보낼 때 공개돼요.</span></div>
-</div>
-    <label class="tg"><input type="checkbox" id="ailabel" checked> 카드에 'AI 그림' 표시 넣기</label>
+    <p class="note" id="who">카드 그림은 박스(Claude)와 봉지(ChatGPT)가 그린 6장 중 하나가 무작위로 정해져요. 누가 그렸는지는 보낼 때 공개돼요.</p>
     <div class="acts">
       <button class="btn kakao" id="sharelink">링크로 보내기</button>
       <button class="btn main" id="shareimg">이미지로 보내기</button>
@@ -131,18 +116,11 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 <script>
 {
 const $=s=>document.querySelector(s);
-const PRESETS={
-  team:["새해 복 많이 받으세요!\n올해도 같이 일할 수 있어서 든든해요.\n2027년도 잘 부탁드려요.","지난 한 해 정말 수고 많으셨어요.\n새해에는 덜 바쁘고 더 웃는 날이 많기를!\n새해 복 많이 받으세요.","새해에는 바라는 일 모두 이루시길 바라요.\n올해도 옆자리에서 힘이 되어 드릴게요.\n새해 복 많이 받으세요!"],
-  boss:["새해 복 많이 받으십시오.\n지난 한 해 이끌어 주셔서 감사했습니다.\n올해도 잘 부탁드립니다.","새해에는 건강과 행복이 늘 함께하시길 바랍니다.\n올 한 해도 많이 배우겠습니다.\n새해 복 많이 받으세요."],
-  friend:["새해 복 많이 받아!\n올해도 자주 보고 많이 웃자.\n2027년도 잘 부탁해 🎉","작년에 고생 많았다!\n올해는 하고 싶은 거 다 하자.\n새해 복 많이 받아!"],
-  family:["새해 복 많이 받으세요.\n올 한 해도 건강하고 웃는 일만 가득하길.\n늘 고맙고 사랑해요.","새해에는 우리 가족 모두 건강하기를.\n자주 못 봐도 마음은 늘 곁에 있어요.\n새해 복 많이 받으세요!"],
-  love:["새해 첫날도 너랑 함께라 좋아.\n올해도 지금처럼 같이 웃자.\n새해 복 많이 받아, 사랑해.","올해 가장 기대되는 건\n너랑 보낼 하루하루야.\n새해 복 많이 받아."]
-};
-const DEF_TO={team:"팀원 여러분",boss:"팀장님께",friend:"친구야",family:"사랑하는 가족에게",love:"나의 너에게"};
+const PRESETS={def:["새해 복 많이 받으세요!\n올 한 해도 건강하고\n웃는 일 가득하길 바라요."]};
 const THEMES=['dawn','silk','fire','sunrise','hanji','sheep'];
 const ARTIST={dawn:'박스(Claude)',silk:'박스(Claude)',fire:'박스(Claude)',sunrise:'봉지(ChatGPT)',hanji:'봉지(ChatGPT)',sheep:'봉지(ChatGPT)'};
 const NAME={dawn:'첫 해',silk:'붉은 비단',fire:'새해 불꽃',sunrise:'새벽 해돋이',hanji:'한지와 매화',sheep:'붉은 양'};
-let rel='team',theme='dawn',pi=0;
+let rel='def',theme='dawn',pi=0;
 const cv=$('#cv'),x=cv.getContext('2d'),W=1080,H=1350;
 const BG={};let loaded=0;
 const ready=Promise.all(THEMES.map(k=>new Promise(r=>{const im=new Image();im.onload=()=>{BG[k]=im;r()};im.onerror=r;im.src='bg-'+k+'.jpg'})));
@@ -160,7 +138,7 @@ function render(d){
   if(d.ai){x.font='500 26px Pretendard, sans-serif';x.globalAlpha=.7;x.fillStyle=['hanji','sheep'].includes(d.t)?'#4a4036':'#fff';const t='그림: AI 생성';x.fillText(t,W-90-x.measureText(t).width,H-60);x.globalAlpha=1}
   return cv.toDataURL('image/jpeg',.92);
 }
-const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:$('#ailabel').checked});
+const state=()=>({t:theme,to:$('#to').value.trim(),msg:$('#msg').value,from:$('#from').value.trim(),ai:true});
 function draw(){const d=state();$('#pimg').src=render(d);x.font='500 46px Pretendard, sans-serif';const n=wrap(d.msg,W-200).length;$('#lenwarn').hidden=n<=9}
 function blob(){return new Promise(r=>cv.toBlob(r,'image/jpeg',.92))}
 function setChips(el,k){for(const b of el.children)b.setAttribute('aria-pressed',b.dataset.k===k)}
@@ -206,11 +184,7 @@ if((q.has('m')||q.has('c'))&&!q.has('e')){(async()=>{
   $('#vreply').href=ed({to:d.from?d.from+'에게':'',f:d.to.replace(/(께|에게|님께)$/,'')});
   $('#vforward').href=ed({m:d.msg});
 })()}else{
-  $('#rel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rel=b.dataset.k;setChips($('#rel'),rel);if(Object.values(DEF_TO).includes($('#to').value)||!$('#to').value)$('#to').value=DEF_TO[rel];pi=0;preset()});
-  $('#reroll').addEventListener('click',()=>{pick();$('#who').textContent='새 그림을 뽑았어요. 누가 그렸는지는 보낼 때 공개돼요.'});
   ['to','from','msg'].forEach(id=>$('#'+id).addEventListener('input',draw));
-  $('#ailabel').addEventListener('change',draw);
-  $('#preset').addEventListener('click',preset);
   $('#save').addEventListener('click',()=>{reveal();draw();download($('#pimg').src);say('저장이 안 되면 미리보기 이미지를 길게 눌러 저장하세요.')});
   $('#shareimg').addEventListener('click',async()=>{
     draw();const b=await blob();const file=new File([b],fileName(),{type:'image/jpeg'});
